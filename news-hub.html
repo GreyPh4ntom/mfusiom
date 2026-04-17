@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0D1117">
+    <title>MFUSIO Markets — News Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/news.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- Ticker bar -->
+    <div class="ticker-wrap">
+        <div class="ticker-inner" id="ticker">
+            <div class="ticker-item"><span class="ticker-sym">EUR/USD</span><span class="ticker-up">▲ 1.0845</span></div>
+            <div class="ticker-item"><span class="ticker-sym">GBP/USD</span><span class="ticker-down">▼ 1.2631</span></div>
+            <div class="ticker-item"><span class="ticker-sym">USD/JPY</span><span class="ticker-up">▲ 149.82</span></div>
+            <div class="ticker-item"><span class="ticker-sym">XAU/USD</span><span class="ticker-up">▲ 2,341.50</span></div>
+            <div class="ticker-item"><span class="ticker-sym">WTI</span><span class="ticker-down">▼ 78.42</span></div>
+            <div class="ticker-item"><span class="ticker-sym">BTC/USD</span><span class="ticker-up">▲ 67,420</span></div>
+            <div class="ticker-item"><span class="ticker-sym">S&amp;P 500</span><span class="ticker-up">▲ 5,248</span></div>
+            <div class="ticker-item"><span class="ticker-sym">NASDAQ</span><span class="ticker-up">▲ 18,340</span></div>
+            <div class="ticker-item"><span class="ticker-sym">DXY</span><span class="ticker-down">▼ 104.32</span></div>
+            <div class="ticker-item"><span class="ticker-sym">US10Y</span><span class="ticker-up">▲ 4.42%</span></div>
+            <div class="ticker-item"><span class="ticker-sym">ETH/USD</span><span class="ticker-up">▲ 3,580</span></div>
+            <div class="ticker-item"><span class="ticker-sym">AUD/USD</span><span class="ticker-down">▼ 0.6521</span></div>
+            <div class="ticker-item"><span class="ticker-sym">COPPER</span><span class="ticker-up">▲ 4.38</span></div>
+            <div class="ticker-item"><span class="ticker-sym">VIX</span><span class="ticker-down">▼ 14.2</span></div>
+            <!-- Duplicate for seamless loop -->
+            <div class="ticker-item"><span class="ticker-sym">EUR/USD</span><span class="ticker-up">▲ 1.0845</span></div>
+            <div class="ticker-item"><span class="ticker-sym">GBP/USD</span><span class="ticker-down">▼ 1.2631</span></div>
+            <div class="ticker-item"><span class="ticker-sym">USD/JPY</span><span class="ticker-up">▲ 149.82</span></div>
+            <div class="ticker-item"><span class="ticker-sym">XAU/USD</span><span class="ticker-up">▲ 2,341.50</span></div>
+            <div class="ticker-item"><span class="ticker-sym">WTI</span><span class="ticker-up ticker-down">▼ 78.42</span></div>
+            <div class="ticker-item"><span class="ticker-sym">BTC/USD</span><span class="ticker-up">▲ 67,420</span></div>
+            <div class="ticker-item"><span class="ticker-sym">S&amp;P 500</span><span class="ticker-up">▲ 5,248</span></div>
+            <div class="ticker-item"><span class="ticker-sym">NASDAQ</span><span class="ticker-up">▲ 18,340</span></div>
+            <div class="ticker-item"><span class="ticker-sym">DXY</span><span class="ticker-down">▼ 104.32</span></div>
+            <div class="ticker-item"><span class="ticker-sym">US10Y</span><span class="ticker-up">▲ 4.42%</span></div>
+            <div class="ticker-item"><span class="ticker-sym">ETH/USD</span><span class="ticker-up">▲ 3,580</span></div>
+            <div class="ticker-item"><span class="ticker-sym">AUD/USD</span><span class="ticker-down">▼ 0.6521</span></div>
+            <div class="ticker-item"><span class="ticker-sym">COPPER</span><span class="ticker-up">▲ 4.38</span></div>
+            <div class="ticker-item"><span class="ticker-sym">VIX</span><span class="ticker-down">▼ 14.2</span></div>
+        </div>
+    </div>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="brand">
+                <div class="brand-mark">MF</div>
+                <span class="brand-name">MFUSIO<span>M</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="#" class="nav-link">Coming Soon</a>
+                <a href="news-hub.html" class="nav-link active">News Hub</a>
+                <a href="market-catalyst.html" class="nav-link">Catalysts</a>
+            </div>
+            <div class="live-dot">
+                <div class="dot"></div>
+                LIVE FEEDS
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-strip">
+        <div class="hero-inner">
+            <div>
+                <div class="hero-title">Market <span>News Hub</span></div>
+                <div class="hero-sub">Curated sources across every asset class — free, premium & real-time</div>
+            </div>
+            <div class="tab-bar" id="tabBar">
+                <button class="tab-btn active" data-tab="forex">Forex</button>
+                <button class="tab-btn" data-tab="commodities">Commodities</button>
+                <button class="tab-btn" data-tab="indices">Indices</button>
+                <button class="tab-btn" data-tab="bonds">Bonds</button>
+                <button class="tab-btn" data-tab="crypto">Crypto</button>
+                <button class="tab-btn" data-tab="calendar">Economic Calendar</button>
+                <button class="tab-btn" data-tab="tools">Tools & Screeners</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+
+        <!-- ===================== FOREX ===================== -->
+        <section class="news-section active" id="tab-forex">
+            <div class="section-header">
+                <div class="section-icon icon-forex">💱</div>
+                <div>
+                    <div class="section-title">Forex News & Analysis</div>
+                    <div class="section-desc">Central bank coverage, FX flow analysis, and currency pair deep dives</div>
+                </div>
+            </div>
+
+            <div class="sub-header">Premium / Institutional</div>
+            <div class="source-grid">
+                <div class="source-card highlight-card">
+                    <div class="card-top">
+                        <div class="source-name">Reuters FX</div>
+                        <span class="source-type type-partial">Partial Free</span>
+                    </div>
+                    <div class="source-desc">Real-time currency news, central bank coverage, and breaking macro events. The gold standard for institutional FX newsflow.</div>
+                    <div class="source-tags">
+                        <span class="tag">Central Banks</span><span class="tag">Breaking News</span><span class="tag">Macro</span>
+                    </div>
+                    <a href="https://www.reuters.com/markets/currencies/" target="_blank" class="source-link">Visit Reuters FX <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">Bloomberg FX</div>
+                        <span class="source-type type-premium">Premium</span>
+                    </div>
+                    <div class="source-desc">World-class FX analysis, in-depth central bank coverage, and institutional FX market data. Terminal access most valuable.</div>
+                    <div class="source-tags">
+                        <span class="tag">Terminal</span><span class="tag">CB Policy</span><span class="tag">Analytics</span>
+                    </div>
+                    <a href="https://www.bloomberg.com/markets/currencies" target="_blank" class="source-link">Visit Bloomberg FX <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">Financial Times</div>
+                        <span class="source-type type-premium">Premium</span>
+                    </div>
+                    <div class="source-desc">In-depth currency market reporting, macro policy analysis, and geopolitical FX impact coverage.</div>
+                    <div class="source-tags">
+                        <span class="tag">Macro</span><span class="tag">Geopolitical</span><span class="tag">Policy</span>
+                    </div>
+                    <a href="https://www.ft.com/currencies" target="_blank" class="source-link">Visit FT Currencies <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">The Wall Street Journal</div>
+                        <span class="source-type type-premium">Premium</span>
+                    </div>
+                    <div class="source-desc">Top-tier currency market analysis with focus on Fed policy, dollar dynamics, and global capital flows.</div>
+                    <div class="source-tags">
+                        <span class="tag">Fed Policy</span><span class="tag">Dollar</span><span class="tag">Capital Flows</span>
+                    </div>
+                    <a href="https://www.wsj.com/market-data/currencies" target="_blank" class="source-link">Visit WSJ FX <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+            </div>
+
+            <div class="sub-header">Free / Retail Focused</div>
+            <div class="source-grid">
+                <div class="source-card highlight-card">
+                    <div class="card-top">
+                        <div class="source-name">DailyFX</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">Comprehensive FX news, technical analysis, and trader education. Best free source for retail forex traders with daily market outlooks.</div>
+                    <div class="source-tags">
+                        <span class="tag">Technical</span><span class="tag">Education</span><span class="tag">Daily Outlook</span>
+                    </div>
+                    <a href="https://www.dailyfx.com" target="_blank" class="source-link">Visit DailyFX <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">ForexFactory</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">The best free economic calendar online, plus active community forums. Essential for scheduling around high-impact news events.</div>
+                    <div class="source-tags">
+                        <span class="tag">Calendar</span><span class="tag">Community</span><span class="tag">News</span>
+                    </div>
+                    <a href="https://www.forexfactory.com" target="_blank" class="source-link">Visit ForexFactory <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">Investing.com FX</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">Broad forex coverage with live rates, news, technical analysis tools, and an economic calendar. One-stop shop for retail traders.</div>
+                    <div class="source-tags">
+                        <span class="tag">Live Rates</span><span class="tag">Analysis</span><span class="tag">Calendar</span>
+                    </div>
+                    <a href="https://www.investing.com/currencies/" target="_blank" class="source-link">Visit Investing.com <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">FXStreet</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">Dedicated forex portal with real-time news, live charts, and expert analysis. Strong for EUR/USD, GBP/USD coverage and central bank live blogs.</div>
+                    <div class="source-tags">
+                        <span class="tag">Live Blogs</span><span class="tag">Expert Views</span><span class="tag">Charts</span>
+                    </div>
+                    <a href="https://www.fxstreet.com" target="_blank" class="source-link">Visit FXStreet <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">Central Bank Speeches</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">Direct official sources: Fed, ECB, BoE, BoJ, RBA. Reading primary source speeches before media filters them is key edge for FX traders.</div>
+                    <div class="source-tags">
+                        <span class="tag">Fed</span><span class="tag">ECB</span><span class="tag">BoE</span><span class="tag">BoJ</span>
+                    </div>
+                    <a href="https://www.bis.org/cbspeeches/index.htm" target="_blank" class="source-link">BIS Speech Archive <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">MacroVar</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">Systematic macro data on currencies, rates, and cross-asset flows. Great for understanding yield differentials and positioning data.</div>
+                    <div class="source-tags">
+                        <span class="tag">Positioning</span><span class="tag">Yield Diff.</span><span class="tag">Systematic</span>
+                    </div>
+                    <a href="https://macrovar.com" target="_blank" class="source-link">Visit MacroVar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== COMMODITIES ===================== -->
+        <section class="news-section" id="tab-commodities">
+            <div class="section-header">
+                <div class="section-icon icon-commo">🛢️</div>
+                <div>
+                    <div class="section-title">Commodities News & Data</div>
+                    <div class="section-desc">Energy, metals, agriculture — supply/demand, OPEC, and macro drivers</div>
+                </div>
+            </div>
+
+            <div class="sub-header">Energy (Oil & Gas)</div>
+            <div class="source-grid">
+                <div class="source-card highlight-card">
+                    <div class="card-top">
+                        <div class="source-name">Energy Information Administration (EIA)</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">Official US government energy data. Weekly oil inventory reports (Wednesdays) and gas storage reports (Thursdays) are market-moving events.</div>
+                    <div class="source-tags">
+                        <span class="tag">Inventory</span><span class="tag">Storage</span><span class="tag">Official Data</span>
+                    </div>
+                    <a href="https://www.eia.gov" target="_blank" class="source-link">Visit EIA.gov <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">OPEC Official</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">OPEC meeting announcements, Monthly Oil Market Reports (MOMR), and production quota decisions. Mandatory reading for oil traders.</div>
+                    <div class="source-tags">
+                        <span class="tag">Production</span><span class="tag">MOMR</span><span class="tag">Quotas</span>
+                    </div>
+                    <a href="https://www.opec.org" target="_blank" class="source-link">Visit OPEC.org <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">OilPrice.com</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">In-depth crude oil analysis, geopolitical coverage, OPEC news, and energy market commentary. Best free dedicated oil news source.</div>
+                    <div class="source-tags">
+                        <span class="tag">WTI</span><span class="tag">Brent</span><span class="tag">Geopolitics</span>
+                    </div>
+                    <a href="https://oilprice.com" target="_blank" class="source-link">Visit OilPrice.com <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">Natural Gas Intelligence</div>
+                        <span class="source-type type-partial">Partial Free</span>
+                    </div>
+                    <div class="source-desc">Specialist natural gas market intelligence covering storage, LNG, pipeline flows, and weather impacts on gas prices.</div>
+                    <div class="source-tags">
+                        <span class="tag">Nat Gas</span><span class="tag">LNG</span><span class="tag">Storage</span>
+                    </div>
+                    <a href="https://www.naturalgasintel.com" target="_blank" class="source-link">Visit NGI <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+            </div>
+
+            <div class="sub-header">Metals (Gold, Silver, Copper)</div>
+            <div class="source-grid">
+                <div class="source-card highlight-card">
+                    <div class="card-top">
+                        <div class="source-name">Kitco News</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">The best free source for precious metals news. Live gold/silver prices, expert interviews, COT data analysis, and mine production reports.</div>
+                    <div class="source-tags">
+                        <span class="tag">Gold</span><span class="tag">Silver</span><span class="tag">COT Data</span>
+                    </div>
+                    <a href="https://www.kitco.com" target="_blank" class="source-link">Visit Kitco <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">World Gold Council</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">Official central bank gold buying data, ETF flow reports, and quarterly Gold Demand Trends report. Essential for understanding CB reserve shifts.</div>
+                    <div class="source-tags">
+                        <span class="tag">CB Buying</span><span class="tag">ETF Flows</span><span class="tag">Demand</span>
+                    </div>
+                    <a href="https://www.gold.org" target="_blank" class="source-link">Visit gold.org <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">Metal Bulletin / Fastmarkets</div>
+                        <span class="source-type type-premium">Premium</span>
+                    </div>
+                    <div class="source-desc">Industrial metals pricing and analysis — copper, aluminum, nickel, zinc. Key for base metals traders tracking China demand signals.</div>
+                    <div class="source-tags">
+                        <span class="tag">Copper</span><span class="tag">Base Metals</span><span class="tag">China</span>
+                    </div>
+                    <a href="https://www.fastmarkets.com" target="_blank" class="source-link">Visit Fastmarkets <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">LME (London Metal Exchange)</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">Official LME prices for copper, aluminum, zinc, nickel, and tin. Inventory data and warehouse stock levels are key market signals.</div>
+                    <div class="source-tags">
+                        <span class="tag">Official Prices</span><span class="tag">Inventory</span><span class="tag">Warehouse</span>
+                    </div>
+                    <a href="https://www.lme.com" target="_blank" class="source-link">Visit LME.com <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== INDICES ===================== -->
+        <section class="news-section" id="tab-indices">
+            <div class="section-header">
+                <div class="section-icon icon-idx">📊</div>
+                <div>
+                    <div class="section-title">Global Equity Indices News</div>
+                    <div class="section-desc">US, European & Asian market coverage, earnings flow, and sector rotation</div>
+                </div>
+            </div>
+
+            <div class="sub-header">US Markets</div>
+            <div class="source-grid">
+                <div class="source-card highlight-card">
+                    <div class="card-top">
+                        <div class="source-name">CNBC Markets</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">Real-time US market coverage, earnings reactions, Fed commentary live, and breaking market news. Best free TV-quality coverage for US equities.</div>
+                    <div class="source-tags">
+                        <span class="tag">S&P 500</span><span class="tag">Earnings</span><span class="tag">Breaking</span>
+                    </div>
+                    <a href="https://www.cnbc.com/markets/" target="_blank" class="source-link">Visit CNBC Markets <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">MarketWatch</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">Real-time stock quotes, market news, and sector performance. Strong for earnings season live commentary and economic data reaction coverage.</div>
+                    <div class="source-tags">
+                        <span class="tag">Real-time</span><span class="tag">Sectors</span><span class="tag">Data Reaction</span>
+                    </div>
+                    <a href="https://www.marketwatch.com" target="_blank" class="source-link">Visit MarketWatch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">Barron's</div>
+                        <span class="source-type type-premium">Premium</span>
+                    </div>
+                    <div class="source-desc">In-depth investment analysis, stock picks, and market strategy. Trusted for weekend deep-dives and earnings preview/review commentary.</div>
+                    <div class="source-tags">
+                        <span class="tag">In-depth</span><span class="tag">Strategy</span><span class="tag">Earnings</span>
+                    </div>
+                    <a href="https://www.barrons.com" target="_blank" class="source-link">Visit Barron's <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">Seeking Alpha</div>
+                        <span class="source-type type-partial">Partial Free</span>
+                    </div>
+                    <div class="source-desc">Community-driven stock analysis with strong earnings coverage. Quant ratings and earnings transcripts are high-value features for equity traders.</div>
+                    <div class="source-tags">
+                        <span class="tag">Earnings Calls</span><span class="tag">Community</span><span class="tag">Quant</span>
+                    </div>
+                    <a href="https://seekingalpha.com" target="_blank" class="source-link">Visit Seeking Alpha <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+            </div>
+
+            <div class="sub-header">Global / International</div>
+            <div class="source-grid">
+                <div class="source-card highlight-card">
+                    <div class="card-top">
+                        <div class="source-name">Nikkei Asia</div>
+                        <span class="source-type type-partial">Partial Free</span>
+                    </div>
+                    <div class="source-desc">Best English-language source for Japanese and Asian market news. Essential for Nikkei, BoJ policy, and corporate Japan developments.</div>
+                    <div class="source-tags">
+                        <span class="tag">Nikkei</span><span class="tag">BoJ</span><span class="tag">Asia</span>
+                    </div>
+                    <a href="https://asia.nikkei.com" target="_blank" class="source-link">Visit Nikkei Asia <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">South China Morning Post</div>
+                        <span class="source-type type-partial">Partial Free</span>
+                    </div>
+                    <div class="source-desc">Premier source for China markets, Hang Seng, PBOC policy, and China tech regulatory developments. Essential for HSI and A-share traders.</div>
+                    <div class="source-tags">
+                        <span class="tag">HSI</span><span class="tag">PBOC</span><span class="tag">China Tech</span>
+                    </div>
+                    <a href="https://www.scmp.com/business" target="_blank" class="source-link">Visit SCMP <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">Handelsblatt Global</div>
+                        <span class="source-type type-partial">Partial Free</span>
+                    </div>
+                    <div class="source-desc">Germany's leading business daily. Essential for DAX, German industrial output, ECB insider coverage, and European corporate news.</div>
+                    <div class="source-tags">
+                        <span class="tag">DAX</span><span class="tag">ECB</span><span class="tag">Germany</span>
+                    </div>
+                    <a href="https://www.handelsblatt.com/english" target="_blank" class="source-link">Visit Handelsblatt <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== BONDS ===================== -->
+        <section class="news-section" id="tab-bonds">
+            <div class="section-header">
+                <div class="section-icon icon-bonds">📋</div>
+                <div>
+                    <div class="section-title">Fixed Income & Rates News</div>
+                    <div class="section-desc">Treasury yields, credit markets, central bank policy, and curve dynamics</div>
+                </div>
+            </div>
+
+            <div class="source-grid">
+                <div class="source-card highlight-card">
+                    <div class="card-top">
+                        <div class="source-name">US Treasury Direct</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">Official US Treasury yields, auction results, and debt issuance schedules. Primary source for yield data — no intermediaries.</div>
+                    <div class="source-tags">
+                        <span class="tag">Official Yields</span><span class="tag">Auctions</span><span class="tag">Issuance</span>
+                    </div>
+                    <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates" target="_blank" class="source-link">Visit Treasury.gov <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card highlight-card">
+                    <div class="card-top">
+                        <div class="source-name">Federal Reserve (FRED)</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">St. Louis Fed's economic database with 800,000+ series. Essential for yield curve data, inflation breakevens, credit spreads, and real rate tracking.</div>
+                    <div class="source-tags">
+                        <span class="tag">TIPS</span><span class="tag">Yield Curve</span><span class="tag">Breakevens</span>
+                    </div>
+                    <a href="https://fred.stlouisfed.org" target="_blank" class="source-link">Visit FRED <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">Bloomberg Rates</div>
+                        <span class="source-type type-premium">Premium</span>
+                    </div>
+                    <div class="source-desc">World-class bond market news, auction analysis, and credit market coverage. Terminal access provides real-time spread data critical for bond trading.</div>
+                    <div class="source-tags">
+                        <span class="tag">Spreads</span><span class="tag">Auctions</span><span class="tag">Credit</span>
+                    </div>
+                    <a href="https://www.bloomberg.com/markets/rates-bonds" target="_blank" class="source-link">Visit Bloomberg Rates <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">ECB Statistical Data Warehouse</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">Official ECB bond yields, inflation data, and monetary policy decisions. Critical for tracking BTP-Bund spreads and EU periphery risk.</div>
+                    <div class="source-tags">
+                        <span class="tag">Bund</span><span class="tag">BTP Spread</span><span class="tag">ECB Policy</span>
+                    </div>
+                    <a href="https://sdw.ecb.europa.eu" target="_blank" class="source-link">Visit ECB SDW <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">CME FedWatch Tool</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">Real-time market pricing of Fed rate decisions based on futures. Shows probability of hike/hold/cut at upcoming FOMC meetings. Priceless free tool.</div>
+                    <div class="source-tags">
+                        <span class="tag">Rate Expectations</span><span class="tag">FOMC</span><span class="tag">Futures</span>
+                    </div>
+                    <a href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html" target="_blank" class="source-link">Visit FedWatch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">MFS Global Credit Research</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">High-quality credit market research and fixed income outlooks from asset manager MFS. Good for corporate credit and investment grade analysis.</div>
+                    <div class="source-tags">
+                        <span class="tag">Credit</span><span class="tag">IG/HY</span><span class="tag">Research</span>
+                    </div>
+                    <a href="https://www.mfs.com/en-us/investment-professional/insights/fixed-income.html" target="_blank" class="source-link">Visit MFS Insights <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== CRYPTO ===================== -->
+        <section class="news-section" id="tab-crypto">
+            <div class="section-header">
+                <div class="section-icon icon-crypto">₿</div>
+                <div>
+                    <div class="section-title">Crypto & Digital Assets News</div>
+                    <div class="section-desc">On-chain data, regulatory developments, ETF flows, and macro crypto drivers</div>
+                </div>
+            </div>
+
+            <div class="sub-header">Top News Sources</div>
+            <div class="source-grid">
+                <div class="source-card highlight-card">
+                    <div class="card-top">
+                        <div class="source-name">CoinDesk</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">The Reuters of crypto. Breaking news, institutional adoption coverage, ETF flow data, and the CoinDesk 20 Index. Best all-round crypto news source.</div>
+                    <div class="source-tags">
+                        <span class="tag">Breaking</span><span class="tag">ETF Flows</span><span class="tag">Institutional</span>
+                    </div>
+                    <a href="https://www.coindesk.com" target="_blank" class="source-link">Visit CoinDesk <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">The Block</div>
+                        <span class="source-type type-partial">Partial Free</span>
+                    </div>
+                    <div class="source-desc">Data-driven crypto journalism with deep on-chain analytics. Strong for DeFi protocol data, exchange volumes, and institutional market structure stories.</div>
+                    <div class="source-tags">
+                        <span class="tag">On-chain</span><span class="tag">DeFi</span><span class="tag">Data</span>
+                    </div>
+                    <a href="https://www.theblock.co" target="_blank" class="source-link">Visit The Block <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">Glassnode</div>
+                        <span class="source-type type-partial">Partial Free</span>
+                    </div>
+                    <div class="source-desc">Best on-chain analytics platform. HODL waves, exchange outflows, realized cap, and miner behavior metrics give genuine edge in BTC market analysis.</div>
+                    <div class="source-tags">
+                        <span class="tag">On-chain</span><span class="tag">HODL Waves</span><span class="tag">Miners</span>
+                    </div>
+                    <a href="https://glassnode.com" target="_blank" class="source-link">Visit Glassnode <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">CryptoQuant</div>
+                        <span class="source-type type-partial">Partial Free</span>
+                    </div>
+                    <div class="source-desc">Exchange reserve data, stablecoin flows, miner metrics, and funding rates. Essential for identifying when sell-side pressure is building on exchanges.</div>
+                    <div class="source-tags">
+                        <span class="tag">Exchange Flows</span><span class="tag">Stablecoins</span><span class="tag">Funding</span>
+                    </div>
+                    <a href="https://cryptoquant.com" target="_blank" class="source-link">Visit CryptoQuant <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">Arkham Intelligence</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">Wallet attribution and transaction tracing tool. Track whale movements, exchange wallets, and institutional flows on-chain in real time.</div>
+                    <div class="source-tags">
+                        <span class="tag">Whale Tracking</span><span class="tag">Wallet Labels</span><span class="tag">Flows</span>
+                    </div>
+                    <a href="https://platform.arkhamintelligence.com" target="_blank" class="source-link">Visit Arkham <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">Farside Investors (BTC ETF Flows)</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">Daily Bitcoin spot ETF flow tracker. IBIT, FBTC, and all ETF inflow/outflow data updated daily. Most important real-time institutional demand signal.</div>
+                    <div class="source-tags">
+                        <span class="tag">IBIT Flows</span><span class="tag">Spot ETF</span><span class="tag">Institutional</span>
+                    </div>
+                    <a href="https://farside.co.uk/bitcoin-etf-flow-all-data-chart/" target="_blank" class="source-link">Visit Farside <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== ECONOMIC CALENDAR ===================== -->
+        <section class="news-section" id="tab-calendar">
+            <div class="section-header">
+                <div class="section-icon icon-cal">📅</div>
+                <div>
+                    <div class="section-title">Economic Calendar Resources</div>
+                    <div class="section-desc">High-impact data releases, central bank meetings, and earnings schedules</div>
+                </div>
+            </div>
+
+            <div class="sub-header">Best Economic Calendars (Free)</div>
+            <div class="source-grid">
+                <div class="source-card highlight-card">
+                    <div class="card-top">
+                        <div class="source-name">ForexFactory Calendar</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">The industry standard for economic calendars. Color-coded impact, historical data, prior vs. forecast vs. actual, and timezone customization. Use this one.</div>
+                    <div class="source-tags">
+                        <span class="tag">Best Free</span><span class="tag">Color Impact</span><span class="tag">Historical</span>
+                    </div>
+                    <a href="https://www.forexfactory.com/calendar" target="_blank" class="source-link">Visit ForexFactory Calendar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">Investing.com Calendar</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">Broad coverage across 40+ countries with customizable filters by country and impact level. Good mobile app for on-the-go tracking.</div>
+                    <div class="source-tags">
+                        <span class="tag">Global</span><span class="tag">40+ Countries</span><span class="tag">Mobile</span>
+                    </div>
+                    <a href="https://www.investing.com/economic-calendar/" target="_blank" class="source-link">Visit Calendar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="source-card">
+                    <div class="card-top">
+                        <div class="source-name">CME Group Events</div>
+                        <span class="source-type type-free">Free</span>
+                    </div>
+                    <div class="source-desc">Official FOMC meeting dates, futures expiry calendar, and options expiration schedule. Essential for timing around major market events.</div>
+                    <div class="source-tags">
+                        <span class="tag">FOMC Dates</span><span class="tag">Expiry</span><span class="tag">Official</span>
+                    </div>
+                    <a href="https://www.cmegroup.com/trading/interest-rates/countdown-to-fomc.html" target="_blank" class="source-link">Visit CME Events <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+            </div>
+
+            <div class="sub-header">Key High-Impact Events by Category</div>
+            <div class="calendar-grid">
+                <div class="cal-card">
+                    <div class="cal-header" style="background: rgba(0,212,170,0.06);">
+                        <span class="cal-title" style="color: var(--accent);">US Events</span>
+                        <span class="cal-freq">MONTHLY/WEEKLY</span>
+                    </div>
+                    <div class="cal-events">
+                        <div class="cal-event"><div class="impact-dot impact-high"></div><span class="event-name">NFP (Non-Farm Payrolls)</span><span class="event-freq">1st Fri</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-high"></div><span class="event-name">CPI (Inflation)</span><span class="event-freq">~12th</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-high"></div><span class="event-name">FOMC Decision</span><span class="event-freq">8x/year</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-high"></div><span class="event-name">GDP (Advance)</span><span class="event-freq">Quarterly</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-med"></div><span class="event-name">Core PCE</span><span class="event-freq">Monthly</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-med"></div><span class="event-name">ISM Manufacturing/Services</span><span class="event-freq">Monthly</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-med"></div><span class="event-name">EIA Oil Inventories</span><span class="event-freq">Weekly Wed</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-low"></div><span class="event-name">Initial Jobless Claims</span><span class="event-freq">Weekly Thu</span></div>
+                    </div>
+                </div>
+
+                <div class="cal-card">
+                    <div class="cal-header" style="background: rgba(0,153,255,0.06);">
+                        <span class="cal-title" style="color: var(--accent2);">EU / UK Events</span>
+                        <span class="cal-freq">MONTHLY/QUARTERLY</span>
+                    </div>
+                    <div class="cal-events">
+                        <div class="cal-event"><div class="impact-dot impact-high"></div><span class="event-name">ECB Rate Decision</span><span class="event-freq">8x/year</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-high"></div><span class="event-name">BoE Rate Decision</span><span class="event-freq">8x/year</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-high"></div><span class="event-name">EU CPI (Flash)</span><span class="event-freq">Monthly</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-high"></div><span class="event-name">UK CPI</span><span class="event-freq">Monthly</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-med"></div><span class="event-name">German IFO Business Climate</span><span class="event-freq">Monthly</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-med"></div><span class="event-name">EU PMI (Flash)</span><span class="event-freq">Monthly</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-med"></div><span class="event-name">UK GDP</span><span class="event-freq">Monthly</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-low"></div><span class="event-name">BTP-Bund Spread Watch</span><span class="event-freq">Daily</span></div>
+                    </div>
+                </div>
+
+                <div class="cal-card">
+                    <div class="cal-header" style="background: rgba(255,176,32,0.06);">
+                        <span class="cal-title" style="color: var(--amber);">Asia-Pacific Events</span>
+                        <span class="cal-freq">MONTHLY/QUARTERLY</span>
+                    </div>
+                    <div class="cal-events">
+                        <div class="cal-event"><div class="impact-dot impact-high"></div><span class="event-name">BoJ Rate Decision</span><span class="event-freq">8x/year</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-high"></div><span class="event-name">China GDP</span><span class="event-freq">Quarterly</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-high"></div><span class="event-name">China NBS PMI</span><span class="event-freq">Monthly</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-high"></div><span class="event-name">PBOC Fixing / Rate Decision</span><span class="event-freq">Monthly</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-med"></div><span class="event-name">Japan CPI / Tankan</span><span class="event-freq">Monthly/Qtrly</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-med"></div><span class="event-name">RBA Rate Decision</span><span class="event-freq">11x/year</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-med"></div><span class="event-name">GDT Dairy Auctions (NZD)</span><span class="event-freq">Bi-weekly</span></div>
+                        <div class="cal-event"><div class="impact-dot impact-low"></div><span class="event-name">Japanese Intervention Risk</span><span class="event-freq">Ongoing</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TOOLS ===================== -->
+        <section class="news-section" id="tab-tools">
+            <div class="section-header">
+                <div class="section-icon icon-tools">🔧</div>
+                <div>
+                    <div class="section-title">Trading Tools & Screeners</div>
+                    <div class="section-desc">Charting platforms, data aggregators, and analytical tools</div>
+                </div>
+            </div>
+
+            <div class="sub-header">Charting & Analysis</div>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">📊</div>
+                    <div class="tool-name">TradingView</div>
+                    <div class="tool-desc">Best-in-class charting for every asset class. Social trading ideas, Pine Script strategy testing, and excellent multi-timeframe layout. Free tier is excellent.</div>
+                    <a href="https://www.tradingview.com" target="_blank" class="source-link">Open TradingView <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">🗺️</div>
+                    <div class="tool-name">FinViz</div>
+                    <div class="tool-desc">Visual stock screener with real-time heatmaps by sector, market cap filters, and insider trading tracker. Snapshot view of the entire market at a glance.</div>
+                    <a href="https://finviz.com" target="_blank" class="source-link">Open FinViz <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">🔴</div>
+                    <div class="tool-name">Koyfin</div>
+                    <div class="tool-desc">Bloomberg-lite for retail investors. Macro dashboards, cross-asset screening, earnings estimates, and economic data charting in one free platform.</div>
+                    <a href="https://www.koyfin.com" target="_blank" class="source-link">Open Koyfin <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">📈</div>
+                    <div class="tool-name">Macroaxis</div>
+                    <div class="tool-desc">AI-driven risk analytics, correlation analysis, and portfolio optimization tools. Good for understanding cross-asset beta and portfolio concentration.</div>
+                    <a href="https://www.macroaxis.com" target="_blank" class="source-link">Open Macroaxis <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">💹</div>
+                    <div class="tool-name">Commitment of Traders (CFTC)</div>
+                    <div class="tool-desc">Official CFTC positioning data on futures markets. Shows if speculators are net long/short in currencies, commodities, and equity index futures — weekly Friday release.</div>
+                    <a href="https://www.cftc.gov/dea/options/deaoption_sf.htm" target="_blank" class="source-link">View COT Reports <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">🧠</div>
+                    <div class="tool-name">Markets &amp; Macro (Substack)</div>
+                    <div class="tool-desc">Curated macro research newsletters. Notable: The Macro Compass (Alfonso Peccatiello), Macro Alf, Dario Perkins — all elite free/freemium macro research.</div>
+                    <a href="https://substack.com/browse/finance" target="_blank" class="source-link">Browse Finance Substacks <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">🌐</div>
+                    <div class="tool-name">World Bank Data</div>
+                    <div class="tool-desc">Long-term macro data for 200+ countries. GDP, debt-to-GDP, current account balances, population. Essential for fundamental country/currency analysis.</div>
+                    <a href="https://data.worldbank.org" target="_blank" class="source-link">Open World Bank Data <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">⚡</div>
+                    <div class="tool-name">Zero Hedge</div>
+                    <div class="tool-desc">Contrarian financial news aggregator. Useful for finding early bearish signals, credit market stress stories, and alternative macro perspectives often missed by mainstream.</div>
+                    <a href="https://www.zerohedge.com" target="_blank" class="source-link">Visit Zero Hedge <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M10 1h5v5M14 2L8 8"/></svg></a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>MFUSIO Markets Suite — <a href="#">Coming Soon</a> · <a href="news-hub.html">News Hub</a> · <a href="market-catalyst.html">Market Catalysts</a></p>
+        <p style="margin-top:0.4rem; color: #3a4552;">All links open official external sources. Not financial advice.</p>
+    </footer>
+
+    <script src="js/news.js"></script>
+</body>
+</html>

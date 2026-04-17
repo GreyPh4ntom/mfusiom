@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0D1117">
+    <title>MFUSIO Markets — Market Catalysts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/market.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="brand">
+                <div class="brand-mark">MF</div>
+                <span class="brand-name">MFUSIO<span>M</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="#" class="nav-link">Coming Soon</a>
+                <a href="news-hub.html" class="nav-link">News Hub</a>
+                <a href="market-catalyst.html" class="nav-link active">Catalysts</a>
+            </div>
+            <div class="live-dot">
+                <div class="dot"></div>
+                RISK MONITOR
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-inner">
+            <div class="hero-eyebrow">Market Catalyst Encyclopedia</div>
+            <div class="hero-title">Why Markets <span>Move</span></div>
+            <div class="hero-sub">Deep breakdowns of every major catalyst — economic data, central banks, geopolitical conflicts, and systemic events. Understand the mechanism, not just the move.</div>
+        </div>
+    </div>
+
+    <div class="filter-row">
+        <div class="filter-inner">
+            <button class="filter-btn active" data-cat="economic">Economic Data</button>
+            <button class="filter-btn" data-cat="central-banks">Central Banks</button>
+            <button class="filter-btn" data-cat="geopolitical">Geopolitical Conflicts</button>
+            <button class="filter-btn" data-cat="macro-regimes">Macro Regimes</button>
+            <button class="filter-btn" data-cat="how-it-works">How Markets Work</button>
+        </div>
+    </div>
+
+    <main>
+
+        <!-- ===================== ECONOMIC DATA ===================== -->
+        <section class="catalyst-section active" data-cat="economic">
+
+            <!-- NFP -->
+            <div class="catalyst-card open">
+                <div class="catalyst-header" onclick="toggle(this)">
+                    <div class="catalyst-title-row">
+                        <div class="catalyst-emoji">👷</div>
+                        <div>
+                            <div class="catalyst-name">Non-Farm Payrolls (NFP)</div>
+                            <div class="catalyst-subtitle">US jobs report — 1st Friday of every month, 8:30 AM ET</div>
+                        </div>
+                    </div>
+                    <span class="severity-badge sev-extreme">Extreme Impact</span>
+                    <span class="expand-arrow">▼</span>
+                </div>
+                <div class="catalyst-body">
+                    <div class="body-inner">
+                        <div class="mechanism-block">
+                            <div class="block-title">Why It Moves Markets</div>
+                            <div class="mechanism-text">
+                                NFP is the single most important piece of monthly US economic data. It tells the Fed whether the labor market is running <strong>hot</strong> (inflationary) or <strong>cooling</strong> (recessionary).
+                                <br><br>
+                                <strong>The mechanism:</strong> More jobs = more consumer spending = more inflation risk = Fed keeps rates <span class="red">higher longer</span>. Fewer jobs = economy weakening = Fed may cut rates sooner.
+                                <br><br>
+                                A <strong>beat</strong> (actual &gt; forecast) typically: <span class="red">strengthens USD</span>, raises Treasury yields, pressures gold and equities. A <strong>miss</strong> (actual &lt; forecast) typically: weakens USD, drops yields, boosts gold.
+                                <br><br>
+                                But context matters enormously. In a rate-cut-expected environment, a strong NFP can trigger a sell-off as it delays cuts. In a recession-fear environment, a weak NFP can cause panic.
+                            </div>
+                            <div class="chain-diagram" style="margin-top:1rem;">
+                                <div class="chain-label">NFP Beat Transmission</div>
+                                <div class="chain-row">
+                                    <span class="chain-node trigger">NFP Beat</span>
+                                    <span class="chain-arrow">→</span>
+                                    <span class="chain-node">Fed Stays Hawkish</span>
+                                    <span class="chain-arrow">→</span>
+                                    <span class="chain-node result-down">Yields ↑</span>
+                                    <span class="chain-arrow">→</span>
+                                    <span class="chain-node result-up">USD ↑</span>
+                                    <span class="chain-arrow">→</span>
+                                    <span class="chain-node result-down">Gold ↓</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="block-title">Asset Reactions</div>
+                            <table class="impact-table">
+                                <thead><tr><th>Asset</th><th>Beat</th><th>Miss</th><th>Why</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="asset-name-cell">USD (DXY)</td><td><span class="move-chip up">↑ Rally</span></td><td><span class="move-chip down">↓ Drops</span></td><td class="reason-cell">Rate expectations</td></tr>
+                                    <tr><td class="asset-name-cell">US Yields</td><td><span class="move-chip up">↑ Rise</span></td><td><span class="move-chip down">↓ Fall</span></td><td class="reason-cell">Hawkish/Dovish pricing</td></tr>
+                                    <tr><td class="asset-name-cell">Gold</td><td><span class="move-chip down">↓ Drops</span></td><td><span class="move-chip up">↑ Rallies</span></td><td class="reason-cell">Real yield inverse</td></tr>
+                                    <tr><td class="asset-name-cell">S&P 500</td><td><span class="move-chip mixed">± Mixed</span></td><td><span class="move-chip down">↓ Drops</span></td><td class="reason-cell">Growth vs rate tension</td></tr>
+                                    <tr><td class="asset-name-cell">EUR/USD</td><td><span class="move-chip down">↓ Drops</span></td><td><span class="move-chip up">↑ Rises</span></td><td class="reason-cell">USD directional</td></tr>
+                                    <tr><td class="asset-name-cell">USD/JPY</td><td><span class="move-chip up">↑ Rise</span></td><td><span class="move-chip down">↓ Fall</span></td><td class="reason-cell">Yield spread driver</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CPI -->
+            <div class="catalyst-card">
+                <div class="catalyst-header" onclick="toggle(this)">
+                    <div class="catalyst-title-row">
+                        <div class="catalyst-emoji">🔥</div>
+                        <div>
+                            <div class="catalyst-name">CPI — Consumer Price Index</div>
+                            <div class="catalyst-subtitle">US inflation gauge — released ~12th of each month</div>
+                        </div>
+                    </div>
+                    <span class="severity-badge sev-extreme">Extreme Impact</span>
+                    <span class="expand-arrow">▼</span>
+                </div>
+                <div class="catalyst-body">
+                    <div class="body-inner">
+                        <div class="mechanism-block">
+                            <div class="block-title">Why It Moves Markets</div>
+                            <div class="mechanism-text">
+                                CPI directly determines what the Fed does next. High inflation forces the Fed to <span class="red">hike rates</span> or hold them high — this is restrictive for borrowers, equity valuations, and risk assets. Low inflation gives the Fed room to <span style="color:var(--accent)">cut rates</span> — stimulating asset prices.
+                                <br><br>
+                                <strong>Core CPI</strong> (excluding food and energy) is the Fed's preferred measure. A surprise 0.1% above forecast can trigger a market shock because it reprices the entire rate path.
+                                <br><br>
+                                The key to understanding CPI moves is <strong>real yields</strong>: if inflation runs above nominal yields, real yields are negative — extremely bullish for gold. If CPI cools, real yields rise — gold's headwind.
+                            </div>
+                            <div class="chain-diagram" style="margin-top:1rem;">
+                                <div class="chain-label">Hot CPI Transmission</div>
+                                <div class="chain-row">
+                                    <span class="chain-node trigger">CPI Hot</span>
+                                    <span class="chain-arrow">→</span>
+                                    <span class="chain-node">Fewer Rate Cuts Priced</span>
+                                    <span class="chain-arrow">→</span>
+                                    <span class="chain-node result-down">Bonds Sell</span>
+                                    <span class="chain-arrow">→</span>
+                                    <span class="chain-node result-down">Stocks Drop</span>
+                                    <span class="chain-arrow">→</span>
+                                    <span class="chain-node result-up">USD ↑</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="block-title">Asset Reactions</div>
+                            <table class="impact-table">
+                                <thead><tr><th>Asset</th><th>Hot CPI</th><th>Cool CPI</th><th>Why</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="asset-name-cell">USD</td><td><span class="move-chip up">↑ Rallies</span></td><td><span class="move-chip down">↓ Drops</span></td><td class="reason-cell">Higher rate expectations</td></tr>
+                                    <tr><td class="asset-name-cell">US Bonds</td><td><span class="move-chip down">↓ Selloff</span></td><td><span class="move-chip up">↑ Rally</span></td><td class="reason-cell">Rate path repricing</td></tr>
+                                    <tr><td class="asset-name-cell">Gold</td><td><span class="move-chip mixed">± Mixed</span></td><td><span class="move-chip up">↑ Often rallies</span></td><td class="reason-cell">Inflation hedge vs real yield</td></tr>
+                                    <tr><td class="asset-name-cell">S&P 500</td><td><span class="move-chip down">↓ Drops</span></td><td><span class="move-chip up">↑ Rallies</span></td><td class="reason-cell">Discount rate compression</td></tr>
+                                    <tr><td class="asset-name-cell">Nasdaq</td><td><span class="move-chip down">↓ Most hit</span></td><td><span class="move-chip up">↑ Most benefit</span></td><td class="reason-cell">Long duration = rate sensitive</td></tr>
+                                    <tr><td class="asset-name-cell">Bitcoin</td><td><span class="move-chip down">↓ Usually drops</span></td><td><span class="move-chip up">↑ Rallies</span></td><td class="reason-cell">Tracks risk sentiment</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GDP -->
+            <div class="catalyst-card">
+                <div class="catalyst-header" onclick="toggle(this)">
+                    <div class="catalyst-title-row">
+                        <div class="catalyst-emoji">📈</div>
+                        <div>
+                            <div class="catalyst-name">GDP — Gross Domestic Product</div>
+                            <div class="catalyst-subtitle">Quarterly economic growth — Advance release ~4 weeks after quarter end</div>
+                        </div>
+                    </div>
+                    <span class="severity-badge sev-high">High Impact</span>
+                    <span class="expand-arrow">▼</span>
+                </div>
+                <div class="catalyst-body">
+                    <div class="body-inner">
+                        <div class="mechanism-block">
+                            <div class="block-title">Why It Moves Markets</div>
+                            <div class="mechanism-text">
+                                GDP tells us if the economy is <strong>growing or contracting</strong>. Two consecutive negative quarters = technical recession — a high-severity event for risk assets. GDP growth above expectations signals the economy is healthy, corporate earnings should be strong, and the Fed has less reason to cut.
+                                <br><br>
+                                The <strong>composition</strong> of GDP matters: consumer spending (70% of US GDP), business investment, government spending, and net exports. Consumer slowdown is the most dangerous signal — it's the backbone of the US economy.
+                                <br><br>
+                                The immediate market reaction to GDP data tends to be smaller than NFP/CPI because GDP is a lagging indicator — markets often already know the trend from higher-frequency data like PMIs and jobless claims.
+                            </div>
+                        </div>
+                        <div>
+                            <div class="block-title">Asset Reactions</div>
+                            <table class="impact-table">
+                                <thead><tr><th>Asset</th><th>Strong GDP</th><th>Recession GDP</th><th>Why</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="asset-name-cell">Equities</td><td><span class="move-chip up">↑ Rally</span></td><td><span class="move-chip down">↓ Selloff</span></td><td class="reason-cell">Earnings expectations</td></tr>
+                                    <tr><td class="asset-name-cell">USD</td><td><span class="move-chip up">↑ Strengthens</span></td><td><span class="move-chip down">↓ Weakens</span></td><td class="reason-cell">Rate differential</td></tr>
+                                    <tr><td class="asset-name-cell">Oil</td><td><span class="move-chip up">↑ Demand ↑</span></td><td><span class="move-chip down">↓ Demand ↓</span></td><td class="reason-cell">Industrial demand proxy</td></tr>
+                                    <tr><td class="asset-name-cell">Bonds (Long)</td><td><span class="move-chip down">↓ Yields Rise</span></td><td><span class="move-chip up">↑ Flight-to-Quality</span></td><td class="reason-cell">Safe haven vs growth</td></tr>
+                                    <tr><td class="asset-name-cell">Gold</td><td><span class="move-chip down">↓ Less Safe Haven</span></td><td><span class="move-chip up">↑ Safety Bid</span></td><td class="reason-cell">Risk-off dynamic</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISM / PMI -->
+            <div class="catalyst-card">
+                <div class="catalyst-header" onclick="toggle(this)">
+                    <div class="catalyst-title-row">
+                        <div class="catalyst-emoji">🏭</div>
+                        <div>
+                            <div class="catalyst-name">PMI / ISM — Purchasing Managers' Index</div>
+                            <div class="catalyst-subtitle">Business activity survey — monthly, 1st business day (Mfg), 3rd business day (Services)</div>
+                        </div>
+                    </div>
+                    <span class="severity-badge sev-high">High Impact</span>
+                    <span class="expand-arrow">▼</span>
+                </div>
+                <div class="catalyst-body">
+                    <div class="body-inner">
+                        <div class="mechanism-block">
+                            <div class="block-title">Why It Moves Markets</div>
+                            <div class="mechanism-text">
+                                PMI above <strong>50 = expansion</strong>, below 50 = contraction. Because it's based on forward-looking survey data (new orders, employment, prices), it's a <em>leading indicator</em> — it tells you what GDP will look like before GDP is released.
+                                <br><br>
+                                <strong>ISM Services</strong> (US) is more important than Manufacturing because services are 70%+ of the US economy. A Services PMI below 50 is a serious recession warning.
+                                <br><br>
+                                <strong>Prices Paid sub-index</strong> inside PMI is a real-time inflation signal — traders watch this closely to front-run CPI surprises. Rising prices paid = inflationary pressure building.
+                                <br><br>
+                                China's <strong>Caixin PMI</strong> is particularly important for AUD, copper, and iron ore — a weak China PMI causes immediate commodity FX selling.
+                            </div>
+                        </div>
+                        <div>
+                            <div class="block-title">Asset Reactions</div>
+                            <table class="impact-table">
+                                <thead><tr><th>Asset</th><th>PMI &gt;50 (Beat)</th><th>PMI &lt;50 (Miss)</th><th>Why</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="asset-name-cell">AUD/USD</td><td><span class="move-chip up">↑ Rally (China PMI)</span></td><td><span class="move-chip down">↓ Drop</span></td><td class="reason-cell">China demand proxy</td></tr>
+                                    <tr><td class="asset-name-cell">Copper</td><td><span class="move-chip up">↑ Rally</span></td><td><span class="move-chip down">↓ Drop</span></td><td class="reason-cell">Industrial metal demand</td></tr>
+                                    <tr><td class="asset-name-cell">US Equities</td><td><span class="move-chip up">↑ Rally</span></td><td><span class="move-chip down">↓ Drop</span></td><td class="reason-cell">Economic outlook</td></tr>
+                                    <tr><td class="asset-name-cell">Oil</td><td><span class="move-chip up">↑ Demand signal</span></td><td><span class="move-chip down">↓ Demand weak</span></td><td class="reason-cell">Industrial energy use</td></tr>
+                                    <tr><td class="asset-name-cell">Bonds</td><td><span class="move-chip down">↓ Sell</span></td><td><span class="move-chip up">↑ Buy</span></td><td class="reason-cell">Safety vs growth</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================== CENTRAL BANKS ===================== -->
+        <section class="catalyst-section" data-cat="central-banks">
+
+            <div class="catalyst-card open">
+                <div class="catalyst-header" onclick="toggle(this)">
+                    <div class="catalyst-title-row">
+                        <div class="catalyst-emoji">🏛️</div>
+                        <div>
+                            <div class="catalyst-name">Federal Reserve (FOMC) Decisions</div>
+                            <div class="catalyst-subtitle">8 meetings per year — dot plot, rate decision, press conference</div>
+                        </div>
+                    </div>
+                    <span class="severity-badge sev-extreme">Extreme Impact</span>
+                    <span class="expand-arrow">▼</span>
+                </div>
+                <div class="catalyst-body">
+                    <div class="body-inner">
+                        <div class="mechanism-block">
+                            <div class="block-title">How The Fed Moves All Markets</div>
+                            <div class="mechanism-text">
+                                The Federal Reserve sets the global <strong>risk-free rate</strong>. Every asset in the world is priced relative to this rate. When the Fed raises rates, the discount rate for all future cash flows rises — compressing equity valuations, pressuring gold, and strengthening the dollar. When it cuts, the opposite occurs.
+                                <br><br>
+                                <strong>The 3 levers that matter:</strong>
+                                <br>1. <span class="amber">Rate Decision</span> — hike/hold/cut by how many bps
+                                <br>2. <span class="amber">Dot Plot</span> — where each FOMC member expects rates to be in 1/2/3 years. This is often more market-moving than the decision itself.
+                                <br>3. <span class="amber">Powell's Press Conference</span> — tone, word choice, "meeting by meeting" vs "data dependent" language matters enormously.
+                                <br><br>
+                                Markets often price in Fed moves months in advance via futures. The actual decision only moves markets if it <strong>surprises versus expectations</strong>. "Buying the rumor, selling the fact" is extremely common around FOMC.
+                            </div>
+                            <div class="chain-diagram" style="margin-top:1rem;">
+                                <div class="chain-label">Hawkish Surprise Transmission</div>
+                                <div class="chain-row">
+                                    <span class="chain-node trigger">Hawkish Surprise</span>
+                                    <span class="chain-arrow">→</span>
+                                    <span class="chain-node result-up">Yields ↑</span>
+                                    <span class="chain-arrow">→</span>
+                                    <span class="chain-node result-up">USD ↑</span>
+                                    <span class="chain-arrow">→</span>
+                                    <span class="chain-node result-down">EM Currencies ↓</span>
+                                    <span class="chain-arrow">→</span>
+                                    <span class="chain-node result-down">Gold ↓</span>
+                                    <span class="chain-arrow">→</span>
+                                    <span class="chain-node result-down">Equities ↓</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="block-title">Asset Reactions</div>
+                            <table class="impact-table">
+                                <thead><tr><th>Asset</th><th>Rate Hike Surprise</th><th>Rate Cut Surprise</th><th>Why</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="asset-name-cell">USD (DXY)</td><td><span class="move-chip up">↑ Surges</span></td><td><span class="move-chip down">↓ Drops</span></td><td class="reason-cell">Yield differential widening</td></tr>
+                                    <tr><td class="asset-name-cell">US Yields</td><td><span class="move-chip up">↑ Sharply</span></td><td><span class="move-chip down">↓ Sharply</span></td><td class="reason-cell">Rate path repricing</td></tr>
+                                    <tr><td class="asset-name-cell">Gold</td><td><span class="move-chip down">↓ Selloff</span></td><td><span class="move-chip up">↑ Rally</span></td><td class="reason-cell">Real yield inverse</td></tr>
+                                    <tr><td class="asset-name-cell">S&P 500</td><td><span class="move-chip down">↓ Drops</span></td><td><span class="move-chip up">↑ Rallies</span></td><td class="reason-cell">Discount rate</td></tr>
+                                    <tr><td class="asset-name-cell">Emerging Markets</td><td><span class="move-chip down">↓ Crisis Risk</span></td><td><span class="move-chip up">↑ Inflows</span></td><td class="reason-cell">Capital flow reversal</td></tr>
+                                    <tr><td class="asset-name-cell">Bitcoin</td><td><span class="move-chip down">↓ Risk-off</span></td><td><span class="move-chip up">↑ Liquidity</span></td><td class="reason-cell">Liquidity proxy</td></tr>
+                                    <tr><td class="asset-name-cell">JPY</td><td><span class="move-chip down">↓ Weakens</span></td><td><span class="move-chip up">↑ Strengthens</span></td><td class="reason-cell">Carry trade unwind</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="catalyst-card">
+                <div class="catalyst-header" onclick="toggle(this)">
+                    <div class="catalyst-title-row">
+                        <div class="catalyst-emoji">🇯🇵</div>
+                        <div>
+                            <div class="catalyst-name">Bank of Japan (BoJ) — Yield Curve Control & Carry Trade</div>
+                            <div class="catalyst-subtitle">Most globally systemic central bank for cross-asset volatility</div>
+                        </div>
+                    </div>
+                    <span class="severity-badge sev-extreme">Extreme Systemic</span>
+                    <span class="expand-arrow">▼</span>
+                </div>
+                <div class="catalyst-body">
+                    <div class="body-inner">
+                        <div class="mechanism-block">
+                            <div class="block-title">Why The BoJ Moves Everything</div>
+                            <div class="mechanism-text">
+                                The BoJ is unique: it kept rates near <strong>zero for decades</strong> while the rest of the world hiked. This created the world's largest <span class="amber">carry trade</span> — investors borrowed cheaply in yen to buy higher-yielding assets globally (US stocks, bonds, EM assets, crypto).
+                                <br><br>
+                                When the BoJ <span class="red">raises rates or signals hawkishness</span>, the yen strengthens and the carry trade <strong>unwinds violently</strong>. Traders sell all their higher-yielding assets to repay yen loans — causing a simultaneous crash in equities, gold, crypto, and EM assets. This is why the BoJ is the most systemically dangerous central bank in the world.
+                                <br><br>
+                                The August 2024 carry trade unwind caused the <strong>Nikkei to drop 12% in one day</strong> — its worst single-day fall since 1987 — while the yen surged 10% in a week.
+                                <br><br>
+                                <strong>Watch:</strong> USD/JPY below key levels (e.g., 145), BoJ rate meetings, Japanese CPI, and wage growth data as leading indicators.
+                            </div>
+                        </div>
+                        <div>
+                            <div class="block-title">Asset Reactions (BoJ Hawkish = Yen Surges)</div>
+                            <table class="impact-table">
+                                <thead><tr><th>Asset</th><th>BoJ Hawkish</th><th>BoJ Dovish</th><th>Why</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="asset-name-cell">JPY (vs all)</td><td><span class="move-chip up">↑↑ Surges</span></td><td><span class="move-chip down">↓↓ Drops</span></td><td class="reason-cell">Yield differential</td></tr>
+                                    <tr><td class="asset-name-cell">Nikkei</td><td><span class="move-chip down">↓ Crashes</span></td><td><span class="move-chip up">↑ Rallies</span></td><td class="reason-cell">Export earnings + carry</td></tr>
+                                    <tr><td class="asset-name-cell">Global Equities</td><td><span class="move-chip down">↓ Carry Unwind</span></td><td><span class="move-chip up">↑ Carry On</span></td><td class="reason-cell">Yen funded positions</td></tr>
+                                    <tr><td class="asset-name-cell">US Bonds</td><td><span class="move-chip down">↓ Japan Sells UST</span></td><td><span class="move-chip mixed">± Neutral</span></td><td class="reason-cell">Japan = largest UST holder</td></tr>
+                                    <tr><td class="asset-name-cell">Bitcoin/Crypto</td><td><span class="move-chip down">↓ Carry Unwind</span></td><td><span class="move-chip up">↑ Risk on</span></td><td class="reason-cell">Risk asset correlation</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="catalyst-card">
+                <div class="catalyst-header" onclick="toggle(this)">
+                    <div class="catalyst-title-row">
+                        <div class="catalyst-emoji">🇪🇺</div>
+                        <div>
+                            <div class="catalyst-name">European Central Bank (ECB)</div>
+                            <div class="catalyst-subtitle">Sets policy for 20 Euro-zone countries — EUR and EU asset driver</div>
+                        </div>
+                    </div>
+                    <span class="severity-badge sev-high">High Impact</span>
+                    <span class="expand-arrow">▼</span>
+                </div>
+                <div class="catalyst-body">
+                    <div class="body-inner">
+                        <div class="mechanism-block">
+                            <div class="block-title">ECB Policy Dynamics</div>
+                            <div class="mechanism-text">
+                                The ECB's unique challenge: setting a single interest rate for 20 economies with very different growth profiles. This creates the <span class="amber">BTP-Bund spread</span> — the difference between Italian and German 10-year bond yields. When this spread widens above 200–250bps, it signals EU fragmentation risk and causes EUR weakness.
+                                <br><br>
+                                The <strong>ECB's TPI tool</strong> (Transmission Protection Instrument) allows unlimited bond buying in stressed countries — effectively a backstop against EU breakup risk. When activated or threatened, it compresses spreads dramatically.
+                                <br><br>
+                                ECB hawkishness is typically <strong>EUR positive</strong>, but less reliably than USD/Fed correlation because a weak EU economy can simultaneously prompt ECB rate cuts and EUR selling on growth concerns.
+                            </div>
+                        </div>
+                        <div>
+                            <div class="block-title">Asset Reactions</div>
+                            <table class="impact-table">
+                                <thead><tr><th>Asset</th><th>ECB Hawkish</th><th>ECB Dovish</th><th>Why</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="asset-name-cell">EUR/USD</td><td><span class="move-chip up">↑ Rallies</span></td><td><span class="move-chip down">↓ Drops</span></td><td class="reason-cell">Yield differential vs Fed</td></tr>
+                                    <tr><td class="asset-name-cell">EUR/GBP</td><td><span class="move-chip up">↑ Usually rises</span></td><td><span class="move-chip down">↓ Falls</span></td><td class="reason-cell">EU rate premium</td></tr>
+                                    <tr><td class="asset-name-cell">DAX 40</td><td><span class="move-chip down">↓ Pressure</span></td><td><span class="move-chip up">↑ Stimulus boost</span></td><td class="reason-cell">Rate cost for firms</td></tr>
+                                    <tr><td class="asset-name-cell">Bund Yields</td><td><span class="move-chip up">↑ Rise</span></td><td><span class="move-chip down">↓ Fall</span></td><td class="reason-cell">Rate path pricing</td></tr>
+                                    <tr><td class="asset-name-cell">BTP-Bund Spread</td><td><span class="move-chip down">↓ Compress</span></td><td><span class="move-chip up">↑ May Widen</span></td><td class="reason-cell">Peripheral risk</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================== GEOPOLITICAL CONFLICTS ===================== -->
+        <section class="catalyst-section" data-cat="geopolitical">
+
+            <div class="section-hdr">
+                <span class="section-label">How Wars & Conflicts Move Markets</span>
+                <div class="section-line"></div>
+            </div>
+
+            <div style="background: var(--surface); border: 1px solid rgba(255,69,96,0.2); border-radius: 12px; padding: 1.25rem; margin-bottom: 2rem;">
+                <div style="font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--red); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.75rem;">Universal Conflict Framework</div>
+                <div style="font-size: 0.85rem; color: var(--text); line-height: 1.7; margin-bottom: 1rem;">
+                    All geopolitical conflicts share a common market mechanism: <strong style="color:var(--accent)">uncertainty → safe haven demand → supply disruption → inflation risk</strong>. The key questions that determine <em>which</em> assets move and <em>how much</em>:
+                </div>
+                <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.75rem;">
+                    <div style="background: var(--surface2); border-radius: 8px; padding: 0.75rem;">
+                        <div style="font-size: 0.7rem; color: var(--accent); font-family: 'Space Mono', monospace; margin-bottom: 0.3rem;">WHO IS INVOLVED?</div>
+                        <div style="font-size: 0.78rem; color: var(--muted);">Larger/more important economies = bigger global market impact</div>
+                    </div>
+                    <div style="background: var(--surface2); border-radius: 8px; padding: 0.75rem;">
+                        <div style="font-size: 0.7rem; color: var(--accent); font-family: 'Space Mono', monospace; margin-bottom: 0.3rem;">SUPPLY CHAIN IMPACT?</div>
+                        <div style="font-size: 0.78rem; color: var(--muted);">Does the conflict threaten oil/gas/commodity flows? If yes → energy spike</div>
+                    </div>
+                    <div style="background: var(--surface2); border-radius: 8px; padding: 0.75rem;">
+                        <div style="font-size: 0.7rem; color: var(--accent); font-family: 'Space Mono', monospace; margin-bottom: 0.3rem;">ESCALATION RISK?</div>
+                        <div style="font-size: 0.78rem; color: var(--muted);">Will other powers be drawn in? Higher escalation = more safe haven demand</div>
+                    </div>
+                    <div style="background: var(--surface2); border-radius: 8px; padding: 0.75rem;">
+                        <div style="font-size: 0.7rem; color: var(--accent); font-family: 'Space Mono', monospace; margin-bottom: 0.3rem;">SANCTIONS INVOLVED?</div>
+                        <div style="font-size: 0.78rem; color: var(--muted);">Sanctions shift currency flows, dollar demand, and commodity routes</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="war-grid">
+
+                <!-- US vs Iran -->
+                <div class="war-card">
+                    <div class="war-header">
+                        <div class="war-title">🇺🇸 US ↔ Iran Conflict</div>
+                        <div class="war-subtitle">Strait of Hormuz — 20% of global oil supply</div>
+                    </div>
+                    <div class="war-body">
+                        <div class="war-why">
+                            Iran sits at the <strong>Strait of Hormuz</strong> — the chokepoint through which 20% of the world's oil flows. Any US-Iran escalation immediately threatens this supply route. The mechanism: <em>oil supply risk premium spikes → global inflation fears → central banks hesitate to cut → equities sell off → safe haven assets bid</em>.
+                            <br><br>
+                            Iran also backs proxy groups across the Middle East (Hezbollah, Houthis). Houthi attacks on Red Sea shipping (2024) caused <strong>shipping costs to 5x</strong> and rerouted global trade around Africa — raising goods inflation globally. A direct US-Iran military engagement would escalate this dramatically.
+                            <br><br>
+                            <strong>Iran's retaliation toolkit:</strong> mining the Strait, cyberattacks on US infrastructure, ballistic missiles at US bases, proxy attacks on Saudi/UAE oil infrastructure. Each of these has different market transmission.
+                        </div>
+                        <div class="war-impacts">
+                            <div style="font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; font-family: 'Space Mono', monospace;">Market Reactions (Escalation)</div>
+                            <div class="war-row"><span class="war-asset">Brent Crude Oil</span><span class="war-move up">↑↑ +20–40%</span></div>
+                            <div class="war-row"><span class="war-asset">Natural Gas</span><span class="war-move up">↑ LNG Risk</span></div>
+                            <div class="war-row"><span class="war-asset">Gold</span><span class="war-move up">↑ Safe Haven</span></div>
+                            <div class="war-row"><span class="war-asset">USD</span><span class="war-move up">↑ Reserve Demand</span></div>
+                            <div class="war-row"><span class="war-asset">US Equities</span><span class="war-move down">↓ Inflation Fear</span></div>
+                            <div class="war-row"><span class="war-asset">Airlines / Shipping</span><span class="war-move down">↓ Fuel + Route Risk</span></div>
+                            <div class="war-row"><span class="war-asset">Defense Stocks (LMT/RTX)</span><span class="war-move up">↑ Spending ↑</span></div>
+                            <div class="war-row"><span class="war-asset">Iranian Rial</span><span class="war-move down">↓ Sanctions ↑</span></div>
+                            <div class="war-row"><span class="war-asset">SAR (Saudi Riyal)</span><span class="war-move mixed">± Proxy Threat</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Russia - Ukraine -->
+                <div class="war-card">
+                    <div class="war-header">
+                        <div class="war-title">🇷🇺 Russia ↔ Ukraine / NATO</div>
+                        <div class="war-subtitle">Energy, grain, and European stability</div>
+                    </div>
+                    <div class="war-body">
+                        <div class="war-why">
+                            Russia's 2022 invasion of Ukraine created the largest European land war since WWII and fundamentally reshaped global energy markets. Russia is the world's 2nd largest natural gas exporter and a top-3 oil producer. Cutting Russian energy caused European <strong>natural gas prices to spike 10x</strong> in 2022, triggering an energy crisis that:
+                            <br><br>
+                            — Crushed the EUR (EUR/USD fell to parity for first time in 20 years)<br>
+                            — Forced Germany to restart coal plants<br>
+                            — Accelerated EU de-industrialization<br>
+                            — Sent inflation to 40-year highs across Europe
+                            <br><br>
+                            Ukraine is also the <strong>"breadbasket of Europe"</strong> — a top-5 global wheat, corn, and sunflower oil exporter. Blockading Ukrainian grain exports caused food inflation globally and threatened famine in parts of Africa and the Middle East.
+                            <br><br>
+                            Escalation risk to NATO Article 5 is the tail risk that keeps institutional risk managers awake — it would be the most extreme market event in modern history.
+                        </div>
+                        <div class="war-impacts">
+                            <div style="font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; font-family: 'Space Mono', monospace;">Market Reactions (Escalation)</div>
+                            <div class="war-row"><span class="war-asset">Natural Gas (TTF/HH)</span><span class="war-move up">↑↑ Extreme Spike</span></div>
+                            <div class="war-row"><span class="war-asset">Oil (Brent)</span><span class="war-move up">↑ Supply Risk</span></div>
+                            <div class="war-row"><span class="war-asset">EUR/USD</span><span class="war-move down">↓ Energy Crisis</span></div>
+                            <div class="war-row"><span class="war-asset">EUR/CHF</span><span class="war-move down">↓ Safe haven bid</span></div>
+                            <div class="war-row"><span class="war-asset">Wheat / Corn</span><span class="war-move up">↑ Supply Shock</span></div>
+                            <div class="war-row"><span class="war-asset">German DAX</span><span class="war-move down">↓ Energy cost</span></div>
+                            <div class="war-row"><span class="war-asset">Gold</span><span class="war-move up">↑↑ War premium</span></div>
+                            <div class="war-row"><span class="war-asset">USD (DXY)</span><span class="war-move up">↑ Safe haven</span></div>
+                            <div class="war-row"><span class="war-asset">Defense Sector (RHM, LMT)</span><span class="war-move up">↑↑ Spending surge</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- China Taiwan -->
+                <div class="war-card">
+                    <div class="war-header">
+                        <div class="war-title">🇨🇳 China ↔ Taiwan (Strait Conflict)</div>
+                        <div class="war-subtitle">Semiconductors, global supply chains, worst-case scenario</div>
+                    </div>
+                    <div class="war-body">
+                        <div class="war-why">
+                            A Taiwan Strait conflict would be the single most severe economic shock in modern history. Taiwan produces <strong>90%+ of the world's most advanced semiconductors</strong> (TSMC). Without Taiwanese chips, global electronics production, car manufacturing, AI development, and military systems would halt.
+                            <br><br>
+                            The immediate shock would be: stock market circuit breakers triggered globally, semiconductor stocks in freefall, technology supply chain paralysis for 12–24 months, and a massive US-China sanctions escalation that would fragment the global economy into two blocs.
+                            <br><br>
+                            China also holds ~$800bn in US Treasuries. In an extreme scenario, dumping these would spike US yields, create a dollar crisis, and force the Fed into emergency measures. This is considered a <strong>"nuclear financial option"</strong>.
+                            <br><br>
+                            <strong>Early warning signals:</strong> PLA military exercises around Taiwan (watch for live-fire), unusual carrier group movements, CNH-CNY premium widening, and capital flight from Hong Kong.
+                        </div>
+                        <div class="war-impacts">
+                            <div style="font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; font-family: 'Space Mono', monospace;">Market Reactions (Conflict)</div>
+                            <div class="war-row"><span class="war-asset">TSMC / Semiconductors</span><span class="war-move down">↓↓ -50%+</span></div>
+                            <div class="war-row"><span class="war-asset">Nasdaq 100</span><span class="war-move down">↓↓ Tech crash</span></div>
+                            <div class="war-row"><span class="war-asset">AUD/USD</span><span class="war-move down">↓↓ China exports crash</span></div>
+                            <div class="war-row"><span class="war-asset">TWD (Taiwan Dollar)</span><span class="war-move down">↓↓ Capital flight</span></div>
+                            <div class="war-row"><span class="war-asset">Gold</span><span class="war-move up">↑↑ Extreme</span></div>
+                            <div class="war-row"><span class="war-asset">JPY / CHF</span><span class="war-move up">↑↑ Safe haven flight</span></div>
+                            <div class="war-row"><span class="war-asset">US Treasuries</span><span class="war-move mixed">± Conflicted</span></div>
+                            <div class="war-row"><span class="war-asset">Copper / Iron Ore</span><span class="war-move down">↓↓ China demand ends</span></div>
+                            <div class="war-row"><span class="war-asset">Defense Stocks (LMT, NOC)</span><span class="war-move up">↑↑↑ Extreme</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- North Korea -->
+                <div class="war-card">
+                    <div class="war-header">
+                        <div class="war-title">🇰🇵 North Korea Provocations</div>
+                        <div class="war-subtitle">Missile tests, nuclear threats, Korean peninsula risk</div>
+                    </div>
+                    <div class="war-body">
+                        <div class="war-why">
+                            North Korean missile and nuclear tests create short, sharp market reactions centered on <strong>safe haven assets</strong> and South Korean/Japanese equities. The economic transmission is primarily through regional fear rather than global supply chain disruption.
+                            <br><br>
+                            <strong>Why the reaction is contained:</strong> North Korea has almost no global trade footprint. Markets have also "priced in" North Korean belligerence over decades — each new test causes smaller reactions unless it represents genuine technological escalation (e.g., confirmed ICBM capability, hydrogen bomb test).
+                            <br><br>
+                            The key risk scenario: <strong>miscalculation</strong> — a strike on US assets in Guam or Japan that forces US military response. That would be the tail event triggering a serious safe-haven flight.
+                        </div>
+                        <div class="war-impacts">
+                            <div style="font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; font-family: 'Space Mono', monospace;">Market Reactions (Missile Test)</div>
+                            <div class="war-row"><span class="war-asset">JPY</span><span class="war-move up">↑ Safe Haven</span></div>
+                            <div class="war-row"><span class="war-asset">Kospi (South Korea)</span><span class="war-move down">↓ Risk Premium</span></div>
+                            <div class="war-row"><span class="war-asset">Nikkei 225</span><span class="war-move down">↓ Regional fear</span></div>
+                            <div class="war-row"><span class="war-asset">USD/KRW</span><span class="war-move up">↑ KRW weakens</span></div>
+                            <div class="war-row"><span class="war-asset">Gold</span><span class="war-move up">↑ Modest</span></div>
+                            <div class="war-row"><span class="war-asset">Global Stocks</span><span class="war-move mixed">± Contained</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- India Pakistan -->
+                <div class="war-card">
+                    <div class="war-header">
+                        <div class="war-title">🇮🇳 India ↔ Pakistan Tensions</div>
+                        <div class="war-subtitle">Nuclear neighbors — regional contagion risk</div>
+                    </div>
+                    <div class="war-body">
+                        <div class="war-why">
+                            India-Pakistan tensions are primarily a <strong>regional emerging market event</strong> with nuclear undertones. Both countries are nuclear armed — escalation to nuclear exchange would be a civilization-level event, but conventional military conflict has well-defined market impacts.
+                            <br><br>
+                            India is a major global manufacturing hub, increasingly important tech services exporter, and G20 economy. Pakistan controls key trade routes to Afghanistan and is a nuclear power with political instability. Conventional military conflict would primarily affect:
+                            <br><br>
+                            — Indian Rupee (INR) and Pakistani Rupee (PKR) — both weaken sharply<br>
+                            — Indian equities (Sensex/Nifty) — sharp selloff on conflict risk premium<br>
+                            — Energy imports — India is a major oil importer, conflict increases insurance costs<br>
+                            — Remittance flows — large diaspora support networks disrupted
+                        </div>
+                        <div class="war-impacts">
+                            <div style="font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; font-family: 'Space Mono', monospace;">Market Reactions (Escalation)</div>
+                            <div class="war-row"><span class="war-asset">INR (Indian Rupee)</span><span class="war-move down">↓ Selloff</span></div>
+                            <div class="war-row"><span class="war-asset">Nifty 50 / Sensex</span><span class="war-move down">↓ Sharp drop</span></div>
+                            <div class="war-row"><span class="war-asset">Gold (INR Terms)</span><span class="war-move up">↑↑ Double hedge</span></div>
+                            <div class="war-row"><span class="war-asset">Asian EM FX broadly</span><span class="war-move down">↓ Contagion</span></div>
+                            <div class="war-row"><span class="war-asset">USD</span><span class="war-move up">↑ EM flight</span></div>
+                            <div class="war-row"><span class="war-asset">Indian IT Sector</span><span class="war-move down">↓ Uncertainty</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Saudi Iran / Middle East -->
+                <div class="war-card">
+                    <div class="war-header">
+                        <div class="war-title">🕌 Middle East — Broader Escalation</div>
+                        <div class="war-subtitle">Saudi Arabia, Israel, Hezbollah, Houthis</div>
+                    </div>
+                    <div class="war-body">
+                        <div class="war-why">
+                            The Middle East is the world's largest oil-producing region — any widespread conflict triggers an immediate <strong>oil risk premium</strong>. The 1973 Arab Oil Embargo caused a 400% oil price spike and a US recession. Saudi Arabia produces ~10–12% of global oil supply; attacks on Saudi Aramco infrastructure (Abqaiq 2019 attack briefly cut 5% of global supply) have direct, immediate oil market impact.
+                            <br><br>
+                            The <strong>Israel-Hezbollah-Hamas axis</strong> creates persistent risk. Hezbollah possesses ~150,000 rockets aimed at Israeli infrastructure. An all-out Hezbollah-Israel war would devastate Israeli equities, spike regional insurance costs, and trigger gold and USD safe haven demand.
+                            <br><br>
+                            <strong>The key contagion risk:</strong> If Iran is directly attacked or drawn in, the Strait of Hormuz closure scenario becomes very real — triggering a global energy shock unlike anything since the 1970s.
+                        </div>
+                        <div class="war-impacts">
+                            <div style="font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; font-family: 'Space Mono', monospace;">Market Reactions (Regional War)</div>
+                            <div class="war-row"><span class="war-asset">Brent / WTI Oil</span><span class="war-move up">↑↑ Supply premium</span></div>
+                            <div class="war-row"><span class="war-asset">Gold</span><span class="war-move up">↑ Safe haven</span></div>
+                            <div class="war-row"><span class="war-asset">ILS (Israeli Shekel)</span><span class="war-move down">↓ War risk</span></div>
+                            <div class="war-row"><span class="war-asset">TA-35 (Israel)</span><span class="war-move down">↓ Conflict premium</span></div>
+                            <div class="war-row"><span class="war-asset">USD</span><span class="war-move up">↑ Safe haven</span></div>
+                            <div class="war-row"><span class="war-asset">Airlines / Tourism</span><span class="war-move down">↓↓ Route closure</span></div>
+                            <div class="war-row"><span class="war-asset">Defense Stocks</span><span class="war-move up">↑↑</span></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================== MACRO REGIMES ===================== -->
+        <section class="catalyst-section" data-cat="macro-regimes">
+
+            <div class="catalyst-card open">
+                <div class="catalyst-header" onclick="toggle(this)">
+                    <div class="catalyst-title-row">
+                        <div class="catalyst-emoji">🌊</div>
+                        <div>
+                            <div class="catalyst-name">The 4 Macro Quadrants (Bridgewater Framework)</div>
+                            <div class="catalyst-subtitle">Growth vs Inflation — the framework for positioning across all asset classes</div>
+                        </div>
+                    </div>
+                    <span class="severity-badge sev-med">Framework</span>
+                    <span class="expand-arrow">▼</span>
+                </div>
+                <div class="catalyst-body">
+                    <div class="body-inner">
+                        <div class="mechanism-block">
+                            <div class="block-title">The 2×2 Macro Matrix</div>
+                            <div class="mechanism-text">
+                                Ray Dalio's Bridgewater popularized the idea that all macro environments can be mapped onto two axes: <strong>growth direction</strong> (rising vs falling) and <strong>inflation direction</strong> (rising vs falling). This gives 4 quadrants, each with a different optimal portfolio.
+                                <br><br>
+                                <span class="amber">Quadrant 1 — Rising Growth, Rising Inflation (Reflation):</span><br>
+                                Best: Equities, Commodities, TIPS, Real Estate. Worst: Long-term Bonds, USD.
+                                <br><br>
+                                <span class="amber">Quadrant 2 — Rising Growth, Falling Inflation (Goldilocks):</span><br>
+                                Best: Equities, Growth Stocks, Tech. Worst: Commodities, Gold. This is the dream scenario for risk assets.
+                                <br><br>
+                                <span class="amber">Quadrant 3 — Falling Growth, Falling Inflation (Deflation):</span><br>
+                                Best: Long-term Bonds, USD, Gold. Worst: Equities, Commodities, EM.
+                                <br><br>
+                                <span class="amber">Quadrant 4 — Falling Growth, Rising Inflation (Stagflation):</span><br>
+                                Best: Gold, Commodities, TIPS. Worst: Bonds, Equities, JPY. This is the hardest environment — everything suffers.
+                            </div>
+                        </div>
+                        <div>
+                            <div class="block-title">Regime Asset Rankings</div>
+                            <table class="impact-table">
+                                <thead><tr><th>Regime</th><th>Winners</th><th>Losers</th></tr></thead>
+                                <tbody>
+                                    <tr><td style="color:var(--accent); font-weight:600;">Goldilocks</td><td><span class="move-chip up">Equities ↑ Tech ↑</span></td><td><span class="move-chip down">Gold ↓ Bonds ↓</span></td></tr>
+                                    <tr><td style="color:var(--amber); font-weight:600;">Reflation</td><td><span class="move-chip up">Commod ↑ EM ↑</span></td><td><span class="move-chip down">Long Bonds ↓</span></td></tr>
+                                    <tr><td style="color:var(--accent2); font-weight:600;">Deflation</td><td><span class="move-chip up">Bonds ↑ Gold ↑</span></td><td><span class="move-chip down">Stocks ↓ EM ↓</span></td></tr>
+                                    <tr><td style="color:var(--red); font-weight:600;">Stagflation</td><td><span class="move-chip up">Gold ↑ TIPS ↑</span></td><td><span class="move-chip down">Stocks ↓ Bonds ↓</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="catalyst-card">
+                <div class="catalyst-header" onclick="toggle(this)">
+                    <div class="catalyst-title-row">
+                        <div class="catalyst-emoji">🐻</div>
+                        <div>
+                            <div class="catalyst-name">Credit Cycles & Debt Crises</div>
+                            <div class="catalyst-subtitle">When credit contracts — the most violent market environment</div>
+                        </div>
+                    </div>
+                    <span class="severity-badge sev-extreme">Systemic</span>
+                    <span class="expand-arrow">▼</span>
+                </div>
+                <div class="catalyst-body">
+                    <div class="body-inner">
+                        <div class="mechanism-block">
+                            <div class="block-title">How Credit Crises Spread</div>
+                            <div class="mechanism-text">
+                                Credit crises are unique because they cause <strong>forced selling across all asset classes simultaneously</strong>. When credit contracts, leveraged players (banks, hedge funds, mortgage holders) must sell assets to repay debt — regardless of price. This is why 2008 saw gold, equities, commodities, and emerging markets ALL fall together initially.
+                                <br><br>
+                                <strong>The transmission mechanism:</strong> Bank stress → credit tightens → businesses can't borrow → layoffs → consumer spending falls → corporate earnings drop → equities crash → more bank losses → cycle deepens.
+                                <br><br>
+                                <strong>Key warning signals:</strong> Credit spreads (IG and HY above treasuries) widening sharply, LIBOR-OIS spread blowing out, repo market stress, bank CDS rising, VIX above 30, inverted yield curve 12–18 months prior.
+                                <br><br>
+                                In a credit crisis, <strong>cash and short-term Treasuries are king</strong>. Gold initially sells off (liquidation) then rallies as the Fed responds with QE. Equities bottom when credit stabilizes — not when the economic headlines get better.
+                            </div>
+                        </div>
+                        <div>
+                            <div class="block-title">Asset Reactions</div>
+                            <table class="impact-table">
+                                <thead><tr><th>Asset</th><th>Crisis Onset</th><th>Fed Response Phase</th><th>Why</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="asset-name-cell">USD</td><td><span class="move-chip up">↑↑ Cash demand</span></td><td><span class="move-chip down">↓ QE weakens</span></td><td class="reason-cell">Dollar funding squeeze</td></tr>
+                                    <tr><td class="asset-name-cell">Gold</td><td><span class="move-chip down">↓ Liquidation</span></td><td><span class="move-chip up">↑↑ QE + fear</span></td><td class="reason-cell">Forced selling then safe haven</td></tr>
+                                    <tr><td class="asset-name-cell">Treasuries</td><td><span class="move-chip up">↑↑ Flight quality</span></td><td><span class="move-chip up">↑ Fed buys</span></td><td class="reason-cell">Ultimate safe asset</td></tr>
+                                    <tr><td class="asset-name-cell">Equities</td><td><span class="move-chip down">↓↓ Crash</span></td><td><span class="move-chip up">↑ V-shape possible</span></td><td class="reason-cell">Liquidity injection</td></tr>
+                                    <tr><td class="asset-name-cell">Corp Bonds HY</td><td><span class="move-chip down">↓↓ Spreads blow</span></td><td><span class="move-chip up">↑ Fed buys</span></td><td class="reason-cell">Default risk premium</td></tr>
+                                    <tr><td class="asset-name-cell">Bitcoin</td><td><span class="move-chip down">↓↓ Risk off</span></td><td><span class="move-chip up">↑ Liquidity driven</span></td><td class="reason-cell">Crypto = risk-on asset</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================== HOW MARKETS WORK ===================== -->
+        <section class="catalyst-section" data-cat="how-it-works">
+
+            <div class="section-hdr">
+                <span class="section-label">Core Concepts — How Market Prices Form</span>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="concept-grid">
+
+                <div class="concept-card">
+                    <div class="concept-icon">🔮</div>
+                    <div class="concept-name">Markets Are Forward-Looking</div>
+                    <div class="concept-text">
+                        Markets price in <em>expectations of the future</em>, not the present. By the time news is confirmed, it's often already priced. This is why stocks can rally during terrible economic data ("priced in recession") and fall during good data ("good news is bad news" if it delays rate cuts).
+                        <br><br>
+                        "Buy the rumor, sell the fact" is real. When an event is widely anticipated, the move happens before it, then reverses on the confirmation.
+                    </div>
+                    <div class="concept-examples">
+                        <div class="example-label">Examples</div>
+                        <div class="example-item"><span class="example-dot">›</span> S&P 500 bottomed in March 2009 — months before the recession officially ended</div>
+                        <div class="example-item"><span class="example-dot">›</span> Gold sold off when Fed actually hiked (2022) because hikes were already priced</div>
+                    </div>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-icon">⚖️</div>
+                    <div class="concept-name">Real Yields Drive Gold</div>
+                    <div class="concept-text">
+                        Gold pays no interest. Its value vs bonds depends on <em>real yields</em> (nominal yield minus inflation expectations). When real yields are negative (inflation &gt; nominal rates), gold wins. When real yields rise, gold's opportunity cost rises.
+                        <br><br>
+                        Formula: Gold strength = Low real yields + USD weakness + Geopolitical fear. Track US 10Y TIPS yield on FRED — it predicts gold direction better than anything else.
+                    </div>
+                    <div class="concept-examples">
+                        <div class="example-label">Key Signal</div>
+                        <div class="example-item"><span class="example-dot">›</span> 2020–2022: Real yields went deeply negative → Gold hit $2,075 all-time high</div>
+                        <div class="example-item"><span class="example-dot">›</span> 2022: Fed hiked → Real yields turned positive → Gold dropped $400</div>
+                    </div>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-icon">🎯</div>
+                    <div class="concept-name">Carry Trade Mechanics</div>
+                    <div class="concept-text">
+                        A carry trade = borrow in a low-yield currency, invest in a high-yield currency/asset. The profit is the <em>yield differential</em>. Popular: borrow JPY at 0%, buy USD-denominated bonds at 5% = 5% "carry."
+                        <br><br>
+                        The risk: if the funding currency (JPY) strengthens sharply, the loan becomes more expensive to repay and positions unwind violently. Carry trades work slowly and unwind fast.
+                    </div>
+                    <div class="concept-examples">
+                        <div class="example-label">Key Examples</div>
+                        <div class="example-item"><span class="example-dot">›</span> JPY carry trade: trillions borrowed in yen, invested globally — Aug 2024 unwind</div>
+                        <div class="example-item"><span class="example-dot">›</span> CHF carry: Swiss rates historically near zero, used to fund EM investments</div>
+                    </div>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-icon">🌐</div>
+                    <div class="concept-name">Dollar Smile Theory</div>
+                    <div class="concept-text">
+                        The USD has a "smile" shaped relationship with global risk: it strengthens at <em>both extremes</em>.
+                        <br><br>
+                        Left of smile: global panic/crisis → USD surges (safe haven). Right of smile: strong US growth outperforms rest of world → USD surges (fundamentals). Middle of smile: synchronized global growth with weak US data → USD weakens as capital flows outward.
+                    </div>
+                    <div class="concept-examples">
+                        <div class="example-label">Implications</div>
+                        <div class="example-item"><span class="example-dot">›</span> USD is hard to short — it benefits from both risk-off AND strong growth</div>
+                        <div class="example-item"><span class="example-dot">›</span> EM currencies outperform only in the middle of the smile — synchronized global growth</div>
+                    </div>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-icon">📉</div>
+                    <div class="concept-name">Yield Curve & Recession Signal</div>
+                    <div class="concept-text">
+                        The yield curve plots bond yields by maturity. Normally, long-term rates &gt; short-term rates. When the 2Y yield exceeds the 10Y yield (inversion), it signals the market expects rates to fall — because a recession is coming.
+                        <br><br>
+                        The 2Y-10Y inversion has preceded <em>every US recession since 1970</em> — but with a 12–24 month lag. The recession happens after the curve <strong>re-steepens</strong> (when the Fed starts cutting), not while it's inverted.
+                    </div>
+                    <div class="concept-examples">
+                        <div class="example-label">Track This</div>
+                        <div class="example-item"><span class="example-dot">›</span> FRED: T10Y2Y — the 10Y minus 2Y spread. Below zero = inverted = warning</div>
+                        <div class="example-item"><span class="example-dot">›</span> Re-steepening (curve going from -50bps toward 0) is often the most dangerous phase</div>
+                    </div>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-icon">🏦</div>
+                    <div class="concept-name">Fed Balance Sheet & Liquidity</div>
+                    <div class="concept-text">
+                        The Fed's balance sheet (total assets) is a direct measure of <em>financial system liquidity</em>. When the Fed expands it (QE, buying bonds) → it injects cash into the system → risk assets surge. When it shrinks (QT, letting bonds mature) → liquidity drains → risk assets struggle.
+                        <br><br>
+                        Bitcoin and the Nasdaq are particularly sensitive to Fed balance sheet changes. Track the Fed balance sheet weekly on FRED (WALCL). It's arguably the most important single chart in finance.
+                    </div>
+                    <div class="concept-examples">
+                        <div class="example-label">Key Periods</div>
+                        <div class="example-item"><span class="example-dot">›</span> QE1-3 (2008–2014): $4T expansion → S&P tripled</div>
+                        <div class="example-item"><span class="example-dot">›</span> QT 2022: Balance sheet shrinks → worst year for 60/40 portfolios in 50 years</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>MFUSIO Markets Suite — <a href="#">Coming Soon</a> · <a href="news-hub.html">News Hub</a> · <a href="market-catalyst.html">Market Catalysts</a></p>
+        <p style="margin-top:0.4rem; color: #3a4552;">Educational content only. Not financial advice. All scenarios are historical analysis.</p>
+    </footer>
+
+    <script src="js/market.js"></script>
+</body>
+</html>
