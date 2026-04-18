@@ -384,7 +384,7 @@ main {
   cursor: pointer;
 }
 
-.source-card::before {
+.source-card .source-link::before {
   content: '';
   position: absolute;
   inset: 0;
