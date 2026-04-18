@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#080B10">
+    <title>MFUSIO Markets — Asset Correlations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/correlation.css">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<!-- Ticker -->
+<div class="ticker-wrap">
+    <div class="ticker-inner">
+        <div class="ticker-item"><span class="t-sym">EUR/USD</span><span class="t-up">▲ 1.0845</span></div>
+        <div class="ticker-item"><span class="t-sym">GBP/USD</span><span class="t-dn">▼ 1.2631</span></div>
+        <div class="ticker-item"><span class="t-sym">USD/JPY</span><span class="t-up">▲ 149.82</span></div>
+        <div class="ticker-item"><span class="t-sym">XAU/USD</span><span class="t-up">▲ 2,341</span></div>
+        <div class="ticker-item"><span class="t-sym">WTI</span><span class="t-dn">▼ 78.42</span></div>
+        <div class="ticker-item"><span class="t-sym">BTC/USD</span><span class="t-up">▲ 67,420</span></div>
+        <div class="ticker-item"><span class="t-sym">S&amp;P 500</span><span class="t-up">▲ 5,248</span></div>
+        <div class="ticker-item"><span class="t-sym">NASDAQ</span><span class="t-up">▲ 18,340</span></div>
+        <div class="ticker-item"><span class="t-sym">DXY</span><span class="t-dn">▼ 104.32</span></div>
+        <div class="ticker-item"><span class="t-sym">US 10Y</span><span class="t-up">▲ 4.42%</span></div>
+        <div class="ticker-item"><span class="t-sym">ETH/USD</span><span class="t-up">▲ 3,580</span></div>
+        <div class="ticker-item"><span class="t-sym">AUD/USD</span><span class="t-dn">▼ 0.6521</span></div>
+        <div class="ticker-item"><span class="t-sym">COPPER</span><span class="t-up">▲ 4.38</span></div>
+        <div class="ticker-item"><span class="t-sym">VIX</span><span class="t-dn">▼ 14.2</span></div>
+        <!-- duplicate for seamless scroll -->
+        <div class="ticker-item"><span class="t-sym">EUR/USD</span><span class="t-up">▲ 1.0845</span></div>
+        <div class="ticker-item"><span class="t-sym">GBP/USD</span><span class="t-dn">▼ 1.2631</span></div>
+        <div class="ticker-item"><span class="t-sym">USD/JPY</span><span class="t-up">▲ 149.82</span></div>
+        <div class="ticker-item"><span class="t-sym">XAU/USD</span><span class="t-up">▲ 2,341</span></div>
+        <div class="ticker-item"><span class="t-sym">WTI</span><span class="t-dn">▼ 78.42</span></div>
+        <div class="ticker-item"><span class="t-sym">BTC/USD</span><span class="t-up">▲ 67,420</span></div>
+        <div class="ticker-item"><span class="t-sym">S&amp;P 500</span><span class="t-up">▲ 5,248</span></div>
+        <div class="ticker-item"><span class="t-sym">NASDAQ</span><span class="t-up">▲ 18,340</span></div>
+        <div class="ticker-item"><span class="t-sym">DXY</span><span class="t-dn">▼ 104.32</span></div>
+        <div class="ticker-item"><span class="t-sym">US 10Y</span><span class="t-up">▲ 4.42%</span></div>
+        <div class="ticker-item"><span class="t-sym">ETH/USD</span><span class="t-up">▲ 3,580</span></div>
+        <div class="ticker-item"><span class="t-sym">AUD/USD</span><span class="t-dn">▼ 0.6521</span></div>
+        <div class="ticker-item"><span class="t-sym">COPPER</span><span class="t-up">▲ 4.38</span></div>
+        <div class="ticker-item"><span class="t-sym">VIX</span><span class="t-dn">▼ 14.2</span></div>
+    </div>
+</div>
+
+<!-- Nav -->
+<nav>
+    <div class="nav-inner">
+        <a href="correlation.html" class="brand">
+            <div class="brand-mark">MF</div>
+            <span class="brand-name">MFUSIO<span>M</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="correlation.html" class="nav-link active">Correlations</a>
+            <a href="index.html" class="nav-link">News Hub</a>
+            <a href="market-catalyst.html" class="nav-link">Catalysts</a>
+        </div>
+        <button class="mob-toggle" id="mobToggle" aria-label="Menu" style="display:none">☰</button>
+        <div class="live-pill"><div class="pulse-dot"></div>LIVE</div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero-strip">
+    <div class="hero-inner">
+        <div class="hero-eyebrow">Intermarket Analysis Suite</div>
+        <div class="hero-title">Asset <span>Correlation</span> Matrix</div>
+        <div class="hero-sub">Cross-asset relationships, macro drivers, and scenario playbooks across every major instrument</div>
+    </div>
+</div>
+
+<!-- Controls -->
+<div class="controls-bar" id="controlsBar">
+    <div class="controls-inner">
+        <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input type="text" id="searchInput" placeholder="Search — try 'gold', 'yen', 'oil'…" autocomplete="off">
+        </div>
+        <div class="filter-pills" id="filterPills">
+            <button class="pill active" data-cat="all">All</button>
+            <button class="pill" data-cat="forex">Forex</button>
+            <button class="pill" data-cat="commodities">Commodities</button>
+            <button class="pill" data-cat="indices">Indices</button>
+            <button class="pill" data-cat="bonds">Bonds</button>
+            <button class="pill" data-cat="crypto">Crypto</button>
+            <button class="pill" data-cat="scenarios">Scenarios</button>
+        </div>
+    </div>
+</div>
+
+<main>
+
+    <!-- ════════════════════════════════════════ FOREX ════════════ -->
+    <section class="cat-section active" data-category="forex">
+        <div class="cat-header">
+            <div class="cat-num">01</div>
+            <div>
+                <div class="cat-title">Forex Currencies</div>
+                <div class="cat-sub">Major pairs and their intermarket relationships</div>
+            </div>
+        </div>
+        <div class="cards-grid">
+
+            <div class="inst-card" data-search="usd dxy dollar index">
+                <div class="card-top">
+                    <div class="card-name">US Dollar <span class="ticker-tag">DXY</span></div>
+                    <span class="type-badge badge-safe">Safe Haven</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">Hawkish Fed, strong US data, risk-off flows, safe haven demand</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">Dovish Fed, weak data, QE, risk-on environment, deficit fears</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">EUR/USD <span class="corr-arrow">↓</span></span>
+                        <span class="corr-tag">Gold <span class="corr-arrow">↓</span></span>
+                        <span class="corr-tag">Oil <span class="corr-arrow">↓</span></span>
+                        <span class="corr-tag">US Yields <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">EM FX <span class="corr-arrow">↓</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">FOMC, NFP, CPI, GDP, Treasury yields, Debt ceiling, Geopolitical shocks</div></div>
+            </div>
+
+            <div class="inst-card" data-search="eur euro eurusd ecb">
+                <div class="card-top">
+                    <div class="card-name">Euro <span class="ticker-tag">EUR/USD</span></div>
+                    <span class="type-badge badge-major">Major</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">Hawkish ECB, strong EU data, weak USD, risk-on sentiment</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">Dovish ECB, EU recession, political crisis (Italy/France), strong USD</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">DXY <span class="corr-arrow">↓</span></span>
+                        <span class="corr-tag">EUR/GBP <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">EUR/JPY <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">EU Stocks <span class="corr-arrow">Mixed</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">ECB meetings, EU CPI, PMI, German IFO, EU elections, energy dynamics</div></div>
+            </div>
+
+            <div class="inst-card" data-search="gbp pound sterling gbpusd boe">
+                <div class="card-top">
+                    <div class="card-name">British Pound <span class="ticker-tag">GBP/USD</span></div>
+                    <span class="type-badge badge-major">Major</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">Hawkish BoE, UK growth beats, weak USD, positive political stability</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">Dovish BoE, UK recession, political turmoil, gilts selloff</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">EUR/GBP <span class="corr-arrow">↓</span></span>
+                        <span class="corr-tag">FTSE 100 <span class="corr-arrow">Inverse</span></span>
+                        <span class="corr-tag">Gilts Yield <span class="corr-arrow">↑</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">BoE meetings, UK CPI, GDP, employment data, fiscal policy announcements</div></div>
+            </div>
+
+            <div class="inst-card" data-search="jpy yen usdjpy eurjpy carry boj">
+                <div class="card-top">
+                    <div class="card-name">Japanese Yen <span class="ticker-tag">JPY</span></div>
+                    <span class="type-badge badge-safe">Safe Haven</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">Risk-off panic, BoJ hawkish turn, carry trade unwinds, global stress</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">Risk-on, BoJ ultra-dovish, high global yields, carry trade building</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">Nikkei 225 <span class="corr-arrow">Inverse</span></span>
+                        <span class="corr-tag">Gold <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">Global Yields <span class="corr-arrow">↓</span></span>
+                        <span class="corr-tag">Global Stocks <span class="corr-arrow">Inverse</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">BoJ policy shifts, YCC adjustments, intervention warnings, US-Japan yield spread</div></div>
+            </div>
+
+            <div class="inst-card" data-search="chf franc swiss usdchf eurchf snb">
+                <div class="card-top">
+                    <div class="card-name">Swiss Franc <span class="ticker-tag">CHF</span></div>
+                    <span class="type-badge badge-safe">Safe Haven</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">Extreme risk-off, banking crisis, SNB hawkish, EU political stress</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">Risk-on, SNB intervention/FX sales, weak Swiss macro data</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">Gold <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">EUR/CHF <span class="corr-arrow">Floor ~1.00</span></span>
+                        <span class="corr-tag">SNB <span class="corr-arrow">Intervenes</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">SNB meetings, sight deposits (intervention proxy), EU banking stress events</div></div>
+            </div>
+
+            <div class="inst-card" data-search="aud aussie australia audusd rba iron ore china">
+                <div class="card-top">
+                    <div class="card-name">Australian Dollar <span class="ticker-tag">AUD/USD</span></div>
+                    <span class="type-badge badge-commo">Commodity</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">Strong China data, commodity rally, hawkish RBA, risk-on, iron ore up</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">China slowdown, commodity crash, dovish RBA, risk-off, strong USD</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">Iron Ore <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">Copper <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">NZD/USD <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">China PMI <span class="corr-arrow">↑</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">RBA meetings, China PMIs/GDP, iron ore prices, Australian employment data</div></div>
+            </div>
+
+            <div class="inst-card" data-search="cad loonie canada usdcad boc oil">
+                <div class="card-top">
+                    <div class="card-name">Canadian Dollar <span class="ticker-tag">CAD</span></div>
+                    <span class="type-badge badge-energy">Oil-Linked</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">Oil rally, hawkish BoC, strong US economy (trade partner), risk-on</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">Oil crash, dovish BoC, US recession, strong USD</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">WTI Oil <span class="corr-arrow">90%+</span></span>
+                        <span class="corr-tag">USD/CAD <span class="corr-arrow">Inverse</span></span>
+                        <span class="corr-tag">TSX <span class="corr-arrow">Mixed</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">BoC meetings, EIA/API inventories, OPEC+ decisions, US-Canada trade</div></div>
+            </div>
+
+            <div class="inst-card" data-search="nzd kiwi new zealand nzdusd rbnz dairy">
+                <div class="card-top">
+                    <div class="card-name">New Zealand Dollar <span class="ticker-tag">NZD/USD</span></div>
+                    <span class="type-badge badge-commo">Commodity</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">Hawkish RBNZ, dairy prices up, China strong, risk-on, AUD strength</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">Dovish RBNZ, dairy crash, China weak, risk-off, AUD weakness</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">AUD/USD <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">Dairy GDT <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">AUD/NZD <span class="corr-arrow">Inverse</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">RBNZ meetings, GDT dairy auctions (bi-weekly), China trade data</div></div>
+            </div>
+
+            <div class="inst-card" data-search="cny yuan china usdcnh pboc">
+                <div class="card-top">
+                    <div class="card-name">Chinese Yuan <span class="ticker-tag">CNH / CNY</span></div>
+                    <span class="type-badge badge-major">Managed</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">Strong trade surplus, PBOC fixing stronger, capital inflows, weak USD</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">China slowdown, capital flight, PBOC easing, trade wars, strong USD</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">AUD/CAD/NZD <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">Copper/Iron <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">China Stocks <span class="corr-arrow">↑</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">PBOC fixing, US-China trade, China PMIs, property sector news, intervention</div></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ COMMODITIES ════════ -->
+    <section class="cat-section" data-category="commodities">
+        <div class="cat-header">
+            <div class="cat-num">02</div>
+            <div>
+                <div class="cat-title">Commodities</div>
+                <div class="cat-sub">Hard assets, energy, and precious metals correlations</div>
+            </div>
+        </div>
+        <div class="cards-grid">
+
+            <div class="inst-card" data-search="gold xau xauusd precious metal safe haven">
+                <div class="card-top">
+                    <div class="card-name">Gold <span class="ticker-tag">XAU/USD</span></div>
+                    <span class="type-badge badge-safe">Safe Haven</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">USD weakness, real yields falling, geopolitical risk, inflation fears, CB buying</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">USD strength, real yields rising, risk-on complacency, high real rates</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">Silver <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">10Y TIPS <span class="corr-arrow">Inverse</span></span>
+                        <span class="corr-tag">USD <span class="corr-arrow">Inverse</span></span>
+                        <span class="corr-tag">JPY/CHF <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">Miners <span class="corr-arrow">Leveraged</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">Fed policy, real yields, NFP, CPI, geopolitical shocks, CB reserve reports, ETF flows</div></div>
+            </div>
+
+            <div class="inst-card" data-search="silver xag xagusd precious metal solar industrial">
+                <div class="card-top">
+                    <div class="card-name">Silver <span class="ticker-tag">XAG/USD</span></div>
+                    <span class="type-badge badge-commo">Hybrid</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">Gold rally, solar/EV industrial demand, speculative squeeze, weak USD</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">Gold correction, industrial recession, strong USD, risk-off (worse than gold)</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">Gold <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">Copper <span class="corr-arrow">Partial</span></span>
+                        <span class="corr-tag">Gold/Silver Ratio <span class="corr-arrow">Mean Reverts</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">Key Note</div><div class="events-text">Industrial + precious metal hybrid. More volatile than gold. Solar demand increasingly dominant driver.</div></div>
+            </div>
+
+            <div class="inst-card" data-search="oil crude wti brent energy petroleum opec">
+                <div class="card-top">
+                    <div class="card-name">Crude Oil <span class="ticker-tag">WTI / Brent</span></div>
+                    <span class="type-badge badge-energy">Energy</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">OPEC+ cuts, geopolitical supply risk, strong global demand, weak USD</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">OPEC+ hikes, shale surge, recession demand destruction, strong USD</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">CAD <span class="corr-arrow">90%+</span></span>
+                        <span class="corr-tag">NOK <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">Inflation <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">Airlines <span class="corr-arrow">↓</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">OPEC+ meetings, EIA/API inventories, Iran/Russia sanctions, SPR releases, China demand</div></div>
+            </div>
+
+            <div class="inst-card" data-search="natural gas ng energy storage weather lng">
+                <div class="card-top">
+                    <div class="card-name">Natural Gas <span class="ticker-tag">NG</span></div>
+                    <span class="type-badge badge-energy">Seasonal</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">Cold weather, supply disruptions, Europe storage fears, coal-to-gas switching</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">Warm weather, storage builds, LNG export issues, mild winter, renewable surge</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">EUR <span class="corr-arrow">Energy Crisis = Weak</span></span>
+                        <span class="corr-tag">German Industry <span class="corr-arrow">Input Cost</span></span>
+                        <span class="corr-tag">Fertilizers <span class="corr-arrow">Cost↑</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">Weather forecasts, EU storage levels, LNG export capacity, Russia pipeline flows</div></div>
+            </div>
+
+            <div class="inst-card" data-search="copper dr copper hg industrial metal china growth">
+                <div class="card-top">
+                    <div class="card-name">Copper <span class="ticker-tag">HG</span></div>
+                    <span class="type-badge badge-commo">Dr. Copper</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">China stimulus, global growth, green energy transition, supply disruptions</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">China property crash, global recession, strong USD, oversupply</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">AUD <span class="corr-arrow">Strong</span></span>
+                        <span class="corr-tag">Chile/Peru FX <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">Growth Stocks <span class="corr-arrow">↑</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">China property sector, grid investment, EV production ramp, mine supply disruptions (Chile)</div></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ INDICES ════════════ -->
+    <section class="cat-section" data-category="indices">
+        <div class="cat-header">
+            <div class="cat-num">03</div>
+            <div>
+                <div class="cat-title">Indices</div>
+                <div class="cat-sub">Global equity benchmarks and sector correlations</div>
+            </div>
+        </div>
+        <div class="cards-grid">
+
+            <div class="inst-card" data-search="spx sp500 s&p 500 us stocks equity fed">
+                <div class="card-top">
+                    <div class="card-name">S&amp;P 500 <span class="ticker-tag">SPX</span></div>
+                    <span class="type-badge badge-major">US Large Cap</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">Earnings beats, dovish Fed, soft landing, AI/tech boom, buybacks, risk-on</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">Earnings misses, hawkish Fed, hard landing fears, recession, geopolitical shock</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">VIX <span class="corr-arrow">Inverse</span></span>
+                        <span class="corr-tag">US Bonds <span class="corr-arrow">Inverse</span></span>
+                        <span class="corr-tag">Gold <span class="corr-arrow">Opp. Cost</span></span>
+                        <span class="corr-tag">USD <span class="corr-arrow">Mixed</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">FOMC, NFP, CPI, earnings season (MAANG), GDP, ISM manufacturing, debt ceiling</div></div>
+            </div>
+
+            <div class="inst-card" data-search="nasdaq ndx tech technology growth ai nvda">
+                <div class="card-top">
+                    <div class="card-name">Nasdaq 100 <span class="ticker-tag">NDX</span></div>
+                    <span class="type-badge badge-major">Tech / Growth</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">AI narrative, rates falling, earnings momentum, risk-on, ample liquidity</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">Rates rising, valuation compression, regulatory crackdown, risk-off</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">10Y Yields <span class="corr-arrow">Inverse</span></span>
+                        <span class="corr-tag">Bitcoin <span class="corr-arrow">Increasing</span></span>
+                        <span class="corr-tag">USD <span class="corr-arrow">Mixed</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">Key Note</div><div class="events-text">Rates sensitive (long duration). AI leadership (NVDA, MSFT, GOOGL) dominates index movement.</div></div>
+            </div>
+
+            <div class="inst-card" data-search="dow djia dow30 industrials value">
+                <div class="card-top">
+                    <div class="card-name">Dow Jones <span class="ticker-tag">DJI</span></div>
+                    <span class="type-badge badge-major">Value / Industrial</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">Value rotation, industrial strength, less rate-sensitive, dividend demand</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">Global recession, trade war, manufacturing contraction, broad selloff</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">Value/Growth <span class="corr-arrow">Rotation</span></span>
+                        <span class="corr-tag">Industrials <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">Rates <span class="corr-arrow">Less Sensitive</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">Characteristics</div><div class="events-text">Price-weighted, 30 stocks, less tech-heavy, traditional economy sector exposure.</div></div>
+            </div>
+
+            <div class="inst-card" data-search="dax germany europe eu stocks frankfurt">
+                <div class="card-top">
+                    <div class="card-name">DAX 40 <span class="ticker-tag">DAX</span></div>
+                    <span class="type-badge badge-major">EU Benchmark</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">ECB dovish, China stimulus (exporters), weak EUR helps earnings, EU fiscal boost</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">ECB hawkish, China weak, strong EUR, EU political crisis, energy shock</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">EUR <span class="corr-arrow">Inverse</span></span>
+                        <span class="corr-tag">China PMI <span class="corr-arrow">Exporter Link</span></span>
+                        <span class="corr-tag">Auto Sector <span class="corr-arrow">Heavy Weight</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">ECB, China PMIs, EU politics, energy costs, German IFO, auto sector news</div></div>
+            </div>
+
+            <div class="inst-card" data-search="ftse uk britain london ukx 100">
+                <div class="card-top">
+                    <div class="card-name">FTSE 100 <span class="ticker-tag">UKX</span></div>
+                    <span class="type-badge badge-commo">Global / Commodity</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">Weak GBP (multinational FX boost), commodity rally (BP/Shell/miners), global risk-on</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">Strong GBP, commodity crash, UK recession, political instability</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">GBP <span class="corr-arrow">Inverse</span></span>
+                        <span class="corr-tag">Oil <span class="corr-arrow">Heavy Energy</span></span>
+                        <span class="corr-tag">Mining Stocks <span class="corr-arrow">Commodity</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">Key Note</div><div class="events-text">70% revenue from outside UK — very FX sensitive. Heavy commodity, energy, and financials weight.</div></div>
+            </div>
+
+            <div class="inst-card" data-search="nikkei japan n225 tokyo boj yen exporters">
+                <div class="card-top">
+                    <div class="card-name">Nikkei 225 <span class="ticker-tag">N225</span></div>
+                    <span class="type-badge badge-major">Japan Benchmark</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">Weak JPY (exporter earnings boost), BoJ dovish, global risk-on, corporate governance reform</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">Strong JPY (carry unwind), BoJ hawkish shift, global risk-off, yen intervention</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">JPY <span class="corr-arrow">Inverse</span></span>
+                        <span class="corr-tag">USD/JPY <span class="corr-arrow">↑</span></span>
+                        <span class="corr-tag">Global Risk <span class="corr-arrow">↑</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">BoJ policy, JPY intervention, US-Japan relations, corporate buybacks, Buffett trades</div></div>
+            </div>
+
+            <div class="inst-card" data-search="hsi hang seng china hong kong csi 300 pboc">
+                <div class="card-top">
+                    <div class="card-name">Hang Seng / CSI 300 <span class="ticker-tag">HSI / CSI</span></div>
+                    <span class="type-badge badge-major">China Proxy</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">PBOC stimulus, property rescue, tech crackdown easing, US-China diplomatic thaw</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">Property crisis, deflation, US delisting fears, regulatory crackdown</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">AUD <span class="corr-arrow">Spillover</span></span>
+                        <span class="corr-tag">Copper <span class="corr-arrow">Demand</span></span>
+                        <span class="corr-tag">Iron Ore <span class="corr-arrow">Demand</span></span>
+                        <span class="corr-tag">CNY <span class="corr-arrow">Policy</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">PBOC decisions, property sector news, tech regulation, US-China dialogue, consumption data</div></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ BONDS ════════════ -->
+    <section class="cat-section" data-category="bonds">
+        <div class="cat-header">
+            <div class="cat-num">04</div>
+            <div>
+                <div class="cat-title">Bonds &amp; Rates</div>
+                <div class="cat-sub">Fixed income, yields, and curve dynamics</div>
+            </div>
+        </div>
+        <div class="cards-grid">
+
+            <div class="inst-card" data-search="treasury ust 10y 2y 30y yields fed">
+                <div class="card-top">
+                    <div class="card-name">US Treasuries <span class="ticker-tag">2Y / 10Y / 30Y</span></div>
+                    <span class="type-badge badge-rates">Risk-Free Rate</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Yields Up</div><div class="impact-text">Hawkish Fed, strong data, inflation, deficit supply concerns, QT, risk-on</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Yields Down</div><div class="impact-text">Dovish Fed, weak data, recession fears, flight to quality, QE, risk-off</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">USD <span class="corr-arrow">Usually↑</span></span>
+                        <span class="corr-tag">Gold <span class="corr-arrow">Inverse</span></span>
+                        <span class="corr-tag">Stocks <span class="corr-arrow">Inverse</span></span>
+                        <span class="corr-tag">USD/JPY <span class="corr-arrow">Spread Driven</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">Curve Dynamics</div><div class="events-text">Steepening = growth; Flattening = hawkish Fed; Inversion (2Y &gt; 10Y) = recession warning</div></div>
+            </div>
+
+            <div class="inst-card" data-search="tips inflation real yields gold driver">
+                <div class="card-top">
+                    <div class="card-name">TIPS — Real Yields <span class="ticker-tag">10Y TIPS</span></div>
+                    <span class="type-badge badge-rates">Gold Driver</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Real Yields Up</div><div class="impact-text">Fed hawkish, growth optimism, inflation expectations contained</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Real Yields Down</div><div class="impact-text">Fed dovish, growth pessimism, runaway inflation fears, flight to safety</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">Gold <span class="corr-arrow">Inverse</span></span>
+                        <span class="corr-tag">Breakevens <span class="corr-arrow">Inflation Exp.</span></span>
+                        <span class="corr-tag">Nominal Yields <span class="corr-arrow">Spread</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">Critical Insight</div><div class="events-text">Gold tracks 10Y TIPS more closely than nominal yields. Real rates = primary gold direction signal.</div></div>
+            </div>
+
+            <div class="inst-card" data-search="bund german europe rates ecb eu">
+                <div class="card-top">
+                    <div class="card-name">German Bunds <span class="ticker-tag">Bund 10Y</span></div>
+                    <span class="type-badge badge-rates">EU Benchmark</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Yields Up</div><div class="impact-text">ECB hawkish, EU inflation, fiscal integration hopes, strong EU data</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Yields Down</div><div class="impact-text">ECB dovish, EU recession, safe haven flows within EU, US convergence</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">EUR <span class="corr-arrow">Complex</span></span>
+                        <span class="corr-tag">BTP-Bund Spread <span class="corr-arrow">Risk Gauge</span></span>
+                        <span class="corr-tag">EU Periphery <span class="corr-arrow">Contagion</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">ECB decisions, EU fiscal policy, Italian politics, peripheral bond spreads widening</div></div>
+            </div>
+
+            <div class="inst-card" data-search="jgb japan yields boj ycc yield curve control">
+                <div class="card-top">
+                    <div class="card-name">JGBs — Japanese Bonds <span class="ticker-tag">JGB 10Y</span></div>
+                    <span class="type-badge badge-rates">YCC / Carry</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Yields Up</div><div class="impact-text">BoJ YCC adjustment/exit, global yields pulling up, sustained domestic inflation</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Yields Down</div><div class="impact-text">BoJ defense of YCC, deflation fears, global recession, safe haven demand</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">JPY <span class="corr-arrow">YCC Exit = Strong</span></span>
+                        <span class="corr-tag">Global Yields <span class="corr-arrow">Divergence</span></span>
+                        <span class="corr-tag">Nikkei <span class="corr-arrow">Policy Linked</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">Critical Policy</div><div class="events-text">Any BoJ YCC adjustment moves global bond and FX markets simultaneously. Most systemic CB.</div></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ CRYPTO ════════════ -->
+    <section class="cat-section" data-category="crypto">
+        <div class="cat-header">
+            <div class="cat-num">05</div>
+            <div>
+                <div class="cat-title">Crypto &amp; Digital Assets</div>
+                <div class="cat-sub">Macro correlations, on-chain signals, and sentiment drivers</div>
+            </div>
+        </div>
+        <div class="cards-grid">
+
+            <div class="inst-card" data-search="bitcoin btc crypto digital gold halving etf">
+                <div class="card-top">
+                    <div class="card-name">Bitcoin <span class="ticker-tag">BTC/USD</span></div>
+                    <span class="type-badge badge-crypto">Digital Asset</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">ETF inflows, halving cycle, dovish Fed, weak USD, banking crisis, institutional adoption</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">ETF outflows, hawkish Fed, strong USD, regulatory crackdown, exchange failures</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">Nasdaq <span class="corr-arrow">Increasing</span></span>
+                        <span class="corr-tag">USD <span class="corr-arrow">Inverse</span></span>
+                        <span class="corr-tag">Fed Balance Sheet <span class="corr-arrow">Liquidity</span></span>
+                        <span class="corr-tag">Gold <span class="corr-arrow">Mixed</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">High Impact Events</div><div class="events-text">ETF flows (IBIT/FBTC), halving events, Fed liquidity, SEC actions, MicroStrategy, nation-state adoption</div></div>
+            </div>
+
+            <div class="inst-card" data-search="ethereum eth crypto defi l2 staking">
+                <div class="card-top">
+                    <div class="card-name">Ethereum <span class="ticker-tag">ETH/USD</span></div>
+                    <span class="type-badge badge-crypto">Smart Contract</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ Rising</div><div class="impact-text">ETF narrative, DeFi/NFT/L2 activity surge, network upgrades, BTC bull market</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ Falling</div><div class="impact-text">SEC security classification fears, network issues, BTC correction, risk-off</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">BTC <span class="corr-arrow">High Beta</span></span>
+                        <span class="corr-tag">DeFi TVL <span class="corr-arrow">Activity</span></span>
+                        <span class="corr-tag">Gas Fees <span class="corr-arrow">Network Demand</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">Key Drivers</div><div class="events-text">ETH/BTC ratio, staking yields, L2 adoption (Arbitrum/Base), ETF spot approval, SEC security status</div></div>
+            </div>
+
+            <div class="inst-card" data-search="vix volatility fear index cboe options">
+                <div class="card-top">
+                    <div class="card-name">VIX — Volatility Index <span class="ticker-tag">VIX</span></div>
+                    <span class="type-badge badge-rates">Fear Gauge</span>
+                </div>
+                <div class="impact-row">
+                    <div class="impact-box"><div class="impact-lbl lbl-up">▲ VIX Rising</div><div class="impact-text">Market fear, event risk, earnings uncertainty, geopolitical shock, tail hedging</div></div>
+                    <div class="impact-box"><div class="impact-lbl lbl-down">▼ VIX Falling</div><div class="impact-text">Complacency, low fear, carry trades active (potential contrarian warning)</div></div>
+                </div>
+                <div class="corr-section">
+                    <div class="corr-title">Key Correlations</div>
+                    <div class="corr-tags">
+                        <span class="corr-tag">Stocks <span class="corr-arrow">Inverse</span></span>
+                        <span class="corr-tag">Gold <span class="corr-arrow">Crisis = ↑</span></span>
+                        <span class="corr-tag">JPY/CHF <span class="corr-arrow">Safe Haven</span></span>
+                        <span class="corr-tag">Corr. Matrix <span class="corr-arrow">→1 in Crisis</span></span>
+                    </div>
+                </div>
+                <div class="events-strip"><div class="events-lbl">Key Levels</div><div class="events-text">&lt;15 Complacent · 15–25 Normal · &gt;30 Elevated Fear (buying opp) · &gt;40 Extreme/Crisis</div></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ SCENARIOS ════════ -->
+    <section class="cat-section" data-category="scenarios">
+        <div class="cat-header">
+            <div class="cat-num">06</div>
+            <div>
+                <div class="cat-title">Trading Scenarios</div>
+                <div class="cat-sub">Macro regime playbooks and cross-asset reaction matrices</div>
+            </div>
+        </div>
+
+        <div class="scenario-grid">
+
+            <div class="scenario-card" data-search="fed hawkish rate hike taper">
+                <div class="sc-title">🦅 Fed Hawkish Pivot</div>
+                <div class="sc-row"><span class="sc-asset">USD (DXY)</span><span class="sc-move mv-up">↑ Strong Rally</span></div>
+                <div class="sc-row"><span class="sc-asset">US Yields</span><span class="sc-move mv-up">↑ Sharply</span></div>
+                <div class="sc-row"><span class="sc-asset">Gold</span><span class="sc-move mv-dn">↓ Selloff</span></div>
+                <div class="sc-row"><span class="sc-asset">S&amp;P 500</span><span class="sc-move mv-dn">↓ Correction</span></div>
+                <div class="sc-row"><span class="sc-asset">Emerging Markets</span><span class="sc-move mv-dn">↓ Crisis Risk</span></div>
+                <div class="sc-row"><span class="sc-asset">Bitcoin</span><span class="sc-move mv-dn">↓ Risk-Off</span></div>
+                <div class="sc-row"><span class="sc-asset">JPY</span><span class="sc-move mv-dn">↓ Weakens</span></div>
+                <div class="sc-trigger"><div class="sc-trigger-lbl">Trigger</div><div class="sc-trigger-text">Unexpected hike, taper acceleration, hawkish dot plot, strong NFP/CPI surprise</div></div>
+            </div>
+
+            <div class="scenario-card" data-search="recession fed pivot cuts dovish">
+                <div class="sc-title">📉 Recession + Fed Pivot</div>
+                <div class="sc-row"><span class="sc-asset">USD</span><span class="sc-move mv-mix">Mixed → Then Weak</span></div>
+                <div class="sc-row"><span class="sc-asset">US Yields</span><span class="sc-move mv-dn">↓ Collapse</span></div>
+                <div class="sc-row"><span class="sc-asset">Gold</span><span class="sc-move mv-up">↑ Major Rally</span></div>
+                <div class="sc-row"><span class="sc-asset">Long-Term Bonds</span><span class="sc-move mv-up">↑ Huge Rally</span></div>
+                <div class="sc-row"><span class="sc-asset">S&amp;P 500</span><span class="sc-move mv-dn">↓ Then Bottom</span></div>
+                <div class="sc-row"><span class="sc-asset">JPY</span><span class="sc-move mv-up">↑ Safe Haven</span></div>
+                <div class="sc-row"><span class="sc-asset">Oil</span><span class="sc-move mv-dn">↓ Demand Destruction</span></div>
+                <div class="sc-trigger"><div class="sc-trigger-lbl">Trigger</div><div class="sc-trigger-text">Negative NFP, ISM contraction, earnings recession, credit spreads blowing out</div></div>
+            </div>
+
+            <div class="scenario-card" data-search="stagflation inflation growth stagnation supply shock">
+                <div class="sc-title">🔥 Stagflation</div>
+                <div class="sc-row"><span class="sc-asset">Gold</span><span class="sc-move mv-up">↑ Strongest Asset</span></div>
+                <div class="sc-row"><span class="sc-asset">Commodities</span><span class="sc-move mv-up">↑ Broad Rally</span></div>
+                <div class="sc-row"><span class="sc-asset">Short-Term Bonds</span><span class="sc-move mv-dn">↓ Yields Rise</span></div>
+                <div class="sc-row"><span class="sc-asset">Long-Term Bonds</span><span class="sc-move mv-dn">↓ Yields Rise</span></div>
+                <div class="sc-row"><span class="sc-asset">S&amp;P 500</span><span class="sc-move mv-dn">↓ Bear Market</span></div>
+                <div class="sc-row"><span class="sc-asset">Real Estate</span><span class="sc-move mv-dn">↓ Rate Pressure</span></div>
+                <div class="sc-row"><span class="sc-asset">USD</span><span class="sc-move mv-mix">Mixed</span></div>
+                <div class="sc-trigger"><div class="sc-trigger-lbl">Trigger</div><div class="sc-trigger-text">High CPI + negative GDP, supply shocks, wage-price spiral, energy embargo</div></div>
+            </div>
+
+            <div class="scenario-card" data-search="china hard landing property crisis slowdown aud">
+                <div class="sc-title">🇨🇳 China Hard Landing</div>
+                <div class="sc-row"><span class="sc-asset">AUD / CAD / NZD</span><span class="sc-move mv-dn">↓ Commodity FX Crash</span></div>
+                <div class="sc-row"><span class="sc-asset">Copper / Iron Ore</span><span class="sc-move mv-dn">↓ Demand Collapse</span></div>
+                <div class="sc-row"><span class="sc-asset">HSI / CSI 300</span><span class="sc-move mv-dn">↓ Continued Bear</span></div>
+                <div class="sc-row"><span class="sc-asset">DAX (Exporters)</span><span class="sc-move mv-dn">↓ BMW/VW/Siemens</span></div>
+                <div class="sc-row"><span class="sc-asset">Gold</span><span class="sc-move mv-up">↑ Safe Haven</span></div>
+                <div class="sc-row"><span class="sc-asset">USD / JPY</span><span class="sc-move mv-up">↑ Safe Haven Bid</span></div>
+                <div class="sc-row"><span class="sc-asset">Oil</span><span class="sc-move mv-dn">↓ Demand Fears</span></div>
+                <div class="sc-trigger"><div class="sc-trigger-lbl">Trigger</div><div class="sc-trigger-text">Property sector collapse, shadow banking crisis, deflation spiral, export crash</div></div>
+            </div>
+
+            <div class="scenario-card" data-search="geopolitical war middle east oil supply shock">
+                <div class="sc-title">⚔️ Major Geopolitical Conflict</div>
+                <div class="sc-row"><span class="sc-asset">Oil (Brent/WTI)</span><span class="sc-move mv-up">↑ Supply Spike</span></div>
+                <div class="sc-row"><span class="sc-asset">Gold</span><span class="sc-move mv-up">↑ Safe Haven Bid</span></div>
+                <div class="sc-row"><span class="sc-asset">USD</span><span class="sc-move mv-up">↑ Reserve Demand</span></div>
+                <div class="sc-row"><span class="sc-asset">JPY / CHF</span><span class="sc-move mv-up">↑ Safe Havens</span></div>
+                <div class="sc-row"><span class="sc-asset">Defense Stocks</span><span class="sc-move mv-up">↑ LMT/RTX/RHM</span></div>
+                <div class="sc-row"><span class="sc-asset">Airlines / Travel</span><span class="sc-move mv-dn">↓ Fuel + Demand</span></div>
+                <div class="sc-row"><span class="sc-asset">Bitcoin</span><span class="sc-move mv-mix">Mixed</span></div>
+                <div class="sc-trigger"><div class="sc-trigger-lbl">Trigger</div><div class="sc-trigger-text">Middle East escalation, Taiwan Strait, Russia-NATO flashpoint, Strait of Hormuz blockade</div></div>
+            </div>
+
+            <div class="scenario-card" data-search="liquidity squeeze crisis banking svb correlation">
+                <div class="sc-title">💥 Liquidity Squeeze / Crisis</div>
+                <div class="sc-row"><span class="sc-asset">Correlations</span><span class="sc-move mv-up">→ +1 Everything Sells</span></div>
+                <div class="sc-row"><span class="sc-asset">USD</span><span class="sc-move mv-up">↑ Cash is King</span></div>
+                <div class="sc-row"><span class="sc-asset">Treasuries</span><span class="sc-move mv-up">↑ Flight to Quality</span></div>
+                <div class="sc-row"><span class="sc-asset">Gold</span><span class="sc-move mv-dn">↓ Initial Liquidation</span></div>
+                <div class="sc-row"><span class="sc-asset">Bitcoin</span><span class="sc-move mv-dn">↓ Crashes with Stocks</span></div>
+                <div class="sc-row"><span class="sc-asset">Equities</span><span class="sc-move mv-dn">↓ Forced Selling</span></div>
+                <div class="sc-row"><span class="sc-asset">HY Credit Spreads</span><span class="sc-move mv-dn">↓ Blow Out</span></div>
+                <div class="sc-trigger"><div class="sc-trigger-lbl">Trigger</div><div class="sc-trigger-text">Banking crisis (SVB/CS), hedge fund blowup, repo market freeze, sovereign default</div></div>
+            </div>
+
+        </div>
+
+        <!-- Correlation Matrix -->
+        <div class="matrix-wrap">
+            <div class="matrix-header">
+                <div class="matrix-title">Cross-Asset Correlation Quick Reference</div>
+            </div>
+            <table class="matrix-table">
+                <thead>
+                    <tr>
+                        <th>Asset</th>
+                        <th>Strong Positive With</th>
+                        <th>Strong Negative With</th>
+                        <th>Context Dependent</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong style="color:var(--accent)">Gold</strong></td>
+                        <td class="pos">Silver, JPY, CHF, TIPS (inverse)</td>
+                        <td class="neg">USD strength, Real yields rising</td>
+                        <td class="neu">Bitcoin, Equities</td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color:var(--accent)">Oil</strong></td>
+                        <td class="pos">CAD, NOK, Inflation breakevens</td>
+                        <td class="neg">Airlines, Consumer Discretionary</td>
+                        <td class="neu">USD, Equities</td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color:var(--accent)">USD (DXY)</strong></td>
+                        <td class="pos">US Yields rising, Risk-off flows</td>
+                        <td class="neg">EUR, GBP, AUD, Gold, EM FX</td>
+                        <td class="neu">Equities (mixed regime)</td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color:var(--accent)">Equities</strong></td>
+                        <td class="pos">Credit spreads tight, Earnings growth</td>
+                        <td class="neg">VIX, Yields spiking, Recession data</td>
+                        <td class="neu">USD, Oil</td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color:var(--accent)">Bitcoin</strong></td>
+                        <td class="pos">Nasdaq, Fed Liquidity, ETF Flows</td>
+                        <td class="neg">USD strength, Regulatory crackdown</td>
+                        <td class="neu">Gold (sometimes safe haven, sometimes not)</td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color:var(--accent)">JPY</strong></td>
+                        <td class="pos">Gold, Bonds, Risk-off, CHF</td>
+                        <td class="neg">Nikkei, Carry trades, Risk-on</td>
+                        <td class="neu">USD (yield spread dependent)</td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color:var(--accent)">Copper</strong></td>
+                        <td class="pos">AUD, China stocks, Global PMIs</td>
+                        <td class="neg">USD strength, Recession fear</td>
+                        <td class="neu">Gold (industrial vs precious divergence)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Mobile Bottom Nav -->
+<!-- <nav class="mob-nav" id="mobNav">
+    <button class="mob-nav-btn active" data-cat="all"><span class="ico">⊞</span><span>All</span></button>
+    <button class="mob-nav-btn" data-cat="forex"><span class="ico">💱</span><span>Forex</span></button>
+    <button class="mob-nav-btn" data-cat="commodities"><span class="ico">🛢</span><span>Commo</span></button>
+    <button class="mob-nav-btn" data-cat="indices"><span class="ico">📊</span><span>Indices</span></button>
+    <button class="mob-nav-btn" data-cat="scenarios"><span class="ico">⚡</span><span>Scenarios</span></button>
+</nav> -->
+
+<footer style="border-top:1px solid var(--border);padding:1.5rem;text-align:center;color:var(--muted);font-size:0.78rem;position:relative;z-index:1;">
+    <p>MFUSIO Markets Suite — <a href="correlation.html" style="color:var(--accent);text-decoration:none;">Correlations</a> · <a href="index.html" style="color:var(--accent);text-decoration:none;">News Hub</a> · <a href="market-catalyst.html" style="color:var(--accent);text-decoration:none;">Catalysts</a></p>
+    <p style="margin-top:0.4rem;color:#2a3340;">Not financial advice. For educational purposes only.</p>
+</footer>
+
+<script src="js/correlation.js"></script>
+</body>
+</html>
